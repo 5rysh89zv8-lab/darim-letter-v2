@@ -616,7 +616,7 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
       var o = !!state.opened['s' + s.id];
       return '<li><a class="st" href="#s' + s.id + '" style="--c:' + s.color + '">' +
         (((CONFIG.PHOTOS || {})['s' + s.id] || [])[0] ? '<span class="tb"><img src="' + esc(CONFIG.PHOTOS['s' + s.id][0]) + '" alt="" loading="lazy"><b>' + s.id + '</b></span>' : '<span class="num">' + s.id + '</span>') + '<span class="txt"><span class="nm">' + esc(s.name) + '</span><span class="pl">' + esc(s.place) + '</span></span>' +
-        '<span class="chip ' + (o ? 'open' : '') + '">' + (o ? '수집 완료' : '미개봉') + '</span></a></li>';
+        '<span class="chip ' + (o ? 'open' : '') + '">' + (o ? '수집 완료' : '배달 전') + '</span></a></li>';
     }).join('');
     var clues = CONFIG.CLUES.map(function (c) {
       var lock = c.afterArrival && !state.arrivedAt;
