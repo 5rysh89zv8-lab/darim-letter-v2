@@ -855,6 +855,175 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
     }
   }
 
+// ===== 사용자 터치형 오프닝 =====
+
+var originalHeroHTML = heroHTML;
+
+introShouldPlay = function () {
+  return false;
+};
+
+var tapStyle = document.createElement('style');
+
+tapStyle.textContent = `
+.dl-hero.is-waiting .dl-paper {
+  visibility: hidden;
+}
+
+.dl-hero.is-waiting .dl-env-back,
+.dl-hero.is-waiting .dl-env-front,
+.dl-hero.is-waiting .dl-env-flap,
+.dl-hero.is-waiting .dl-env-seal {
+  visibility: visible;
+}
+
+.dl-hero.is-waiting .dl-start,
+.dl-hero.is-waiting .dl-sub {
+  visibility: hidden;
+}
+
+.dl-hero.is-waiting ~ *,
+.dl-hero.is-opening ~ * {
+  display: none;
+}
+
+.dl-tap-open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  z-index: 20;
+  cursor: pointer;
+  color: #86735c;
+  font-family: var(--serif);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dl-tap-message {
+  position: absolute;
+  top: 30px;
+  left: 10px;
+  right: 10px;
+  text-align: center;
+  font-size: 17px;
+}
+
+.dl-tap-message small {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.dl-hero.is-opening .dl-paper,
+.dl-hero.is-opening .dl-env-flap {
+  animation-duration: 2.5s;
+}
+
+.dl-hero.is-opening .dl-top {
+  animation-delay: 1.55s;
+  animation-duration: .65s;
+}
+
+.dl-hero.is-opening .dl-env-back,
+.dl-hero.is-opening .dl-env-front {
+  animation-delay: 1.2s;
+  animation-duration: .4s;
+}
+
+.dl-hero.is-opening .dl-bottom > * {
+  animation-delay: 1.95s;
+  animation-duration: .3s;
+}
+
+.dl-hero.is-opening .dl-start,
+.dl-hero.is-opening .dl-sub {
+  animation-delay: 2.2s;
+  animation-duration: .3s;
+}
+
+.dl-hero.is-opening .dl-opening-note {
+  display: none;
+}
+`;
+
+document.head.appendChild(tapStyle);
+
+heroHTML = function () {
+
+  var html = originalHeroHTML();
+
+  var started =
+    openedCount() ||
+    hiddenCount() ||
+    state.arrivedAt ||
+    Object.keys(state.tries).length;
+
+  if (introPlayed || started || DEMO) {
+    return html;
+  }
+
+  html = html.replace(
+    'class="dl-hero"',
+    'class="dl-hero is-waiting"'
+  );
+
+  html = html.replace(
+    '<div class="dl-stage">',
+    '<div class="dl-stage">' +
+    '<button type="button" class="dl-tap-open" ' +
+    'aria-label="편지봉투 열기">' +
+    '<span class="dl-tap-message">' +
+    '당신에게 편지가 도착했습니다.' +
+    '<small>편지봉투를 터치해 주세요.</small>' +
+    '</span></button>'
+  );
+
+  return html;
+};
+
+$app.addEventListener('click', function (e) {
+
+  var button = e.target.closest('.dl-tap-open');
+
+  if (!button) return;
+
+  var hero = button.closest('.dl-hero');
+
+  if (!hero.classList.contains('is-waiting')) return;
+
+  markIntroPlayed();
+
+  button.remove();
+
+  hero.classList.remove('is-waiting');
+
+  if (reduce) {
+    var heading = hero.querySelector('h1');
+    if (heading) heading.focus();
+    return;
+  }
+
+  hero.classList.add('is-opening');
+
+  setTimeout(function () {
+
+    if (!hero.isConnected) return;
+
+    hero.classList.remove('is-opening');
+
+    var heading = hero.querySelector('h1');
+
+    if (heading) {
+      heading.focus({ preventScroll: true });
+    }
+
+  }, 2500);
+
+});
+
+// ===== 사용자 터치형 오프닝 끝 =====
+
   window.addEventListener('hashchange', route);
   route();
 })();
