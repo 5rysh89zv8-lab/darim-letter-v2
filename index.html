@@ -631,7 +631,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       var lock = c.afterArrival && !state.arrivedAt;
       return '<li class="' + (lock ? 'locked' : '') + '"><span class="k">' + c.no + '</span><span>' + (lock ? '예술촌 1층에서 도착 코드를 넣으면 열려요' : esc(c.text)) + '</span></li>';
     }).join('');
-    var hid = CONFIG.HIDDEN.map(function(h,i){return i;}).filter(function(i){return CONFIG.HIDDEN[i];}).sort(function(a,b){return Number(!!state.hidden['h'+(a+1)])-Number(!!state.hidden['h'+(b+1)])||a-b;}).map(function(i){var h=CONFIG.HIDDEN[i];
+    '<h2>남은 배달 정거장 ('+(S.length-n)+'곳)</h2>'+(list?'<ul class="st-list">'+list+'</ul>':'<p class="card" style="color:#c8102e;font-weight:bold;">모든 편지를 수집했어요!</p>')+(n?'<details class="mapbox dl-completed"><summary>수집 완료한 편지</summary><div style="padding:12px;"><ul class="st-list">'+completedList+'</ul></div></details>':'')+
       var src = hidPhotos(i)[0], found = !!state.hidden['h' + (i + 1)];
       return '<li><a class="hl" href="#h' + (i + 1) + '">' + (src ? '<img src="' + esc(src) + '" alt="' + esc(h.name) + ' 우체통 사진" loading="lazy">' : '<span class="noimg">사진 없음</span>') +
         '<em class="hs ' + (found ? 'on' : '') + '">' + (found ? '발견 완료' : '찾으면 눌러요') + '</em>' + esc(h.name) + '<span>' + esc(h.where) + '</span></a></li>';
