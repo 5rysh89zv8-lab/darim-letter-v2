@@ -612,12 +612,12 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
   function vMap() {
     var n = openedCount(), dots = '';
     S.forEach(function (s) { dots += '<span class="' + (state.opened['s' + s.id] ? 'on' : '') + '"></span>'; });
-    var list = S.map(function (s) {
+    var renderStation = function (s) {
       var o = !!state.opened['s' + s.id];
       return '<li><a class="st" href="#s' + s.id + '" style="--c:' + s.color + '">' +
         (((CONFIG.PHOTOS || {})['s' + s.id] || [])[0] ? '<span class="tb"><img src="' + esc(CONFIG.PHOTOS['s' + s.id][0]) + '" alt="" loading="lazy"><b>' + s.id + '</b></span>' : '<span class="num">' + s.id + '</span>') + '<span class="txt"><span class="nm">' + esc(s.name) + '</span><span class="pl">' + esc(s.place) + '</span></span>' +
         '<span class="chip ' + (o ? 'open' : '') + '">' + (o ? '수집 완료' : '배달 전') + '</span></a></li>';
-    }).join('');
+    }; var list = S.filter(function(s){return !state.opened['s'+s.id];}).map(renderStation).join(''); var completedList = S.filter(function(s){return !!state.opened['s'+s.id];}).map(renderStation).join('');
     var clues = CONFIG.CLUES.map(function (c) {
       var lock = c.afterArrival && !state.arrivedAt;
       return '<li class="' + (lock ? 'locked' : '') + '"><span class="k">' + c.no + '</span><span>' + (lock ? '예술촌 1층에서 도착 코드를 넣으면 열려요' : esc(c.text)) + '</span></li>';
@@ -631,7 +631,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       progressHTML(n, hiddenCount()) +
       '<p class="muted" style="font-size:15px">그림 우체통 앞에서 번호를 눌러 단서를 입력하세요.</p>' +
       (CONFIG.MAP_IMG ? '<details class="mapbox"><summary>배달 지도 확인하기</summary>' + mapImg() + '</details>' : '') +
-      '<ul class="st-list">' + list + '</ul>' +
+      '<h2>남은 배달 정거장 ('+(S.length-n)+'곳)</h2>'+(list?'<ul class="st-list">'+list+'</ul>':'<p class="card" style="color:#c8102e;font-weight:bold;">모든 편지를 수집했어요!</p>')+(n?'<details class="mapbox"><summary>수집 완료한 편지 ('+n+'통)</summary><div style="padding:0 12px 12px;"><ul class="st-list">'+completedList+'</ul></div></details>':'')+
       '<h2>정원을 찾아 주세요</h2>' +
       '<div class="env-card"><div class="inner"><p style="margin-bottom:4px">사진관 주인 <b>정원</b>을 닮은 우체통이 이 거리에 있어요.</p><ul class="clues">' + clues + '</ul>' +
       '<a class="btn ghost" href="#reply" style="margin-top:14px">정원에게 답장하기</a></div></div>' +
