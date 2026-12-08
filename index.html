@@ -1209,6 +1209,62 @@ $app.addEventListener('click', function (e) {
 })();
 // ===== 다림의 편지 V2 통합 업데이트 끝 =====
 
+// ===== 전체 글씨 크기 1px 축소 =====
+
+(function () {
+
+  function reduceFont(style) {
+    var size = style.getPropertyValue('font-size');
+    var priority = style.getPropertyPriority('font-size');
+
+    if (/^\d+(\.\d+)?px$/.test(size)) {
+      var n = parseFloat(size);
+      if (n > 10) {
+        style.setProperty('font-size', (n - 1) + 'px', priority);
+      }
+    } else if (size.indexOf('clamp(') === 0) {
+      style.setProperty('font-size', 'calc(' + size + ' - 1px)', priority);
+    }
+  }
+
+  function reduceRules(rules) {
+    Array.from(rules).forEach(function (rule) {
+      if (rule.style) reduceFont(rule.style);
+      if (rule.cssRules) reduceRules(rule.cssRules);
+    });
+  }
+
+  document.querySelectorAll('style').forEach(function (tag) {
+    if (tag.sheet) reduceRules(tag.sheet.cssRules);
+  });
+
+  var processed = new WeakSet();
+
+  function reduceInline(root) {
+    if (root.nodeType !== 1) return;
+    var elements = [root].concat(Array.from(root.querySelectorAll('[style]')));
+    elements.forEach(function (el) {
+      if (processed.has(el)) return;
+      processed.add(el);
+      reduceFont(el.style);
+    });
+  }
+
+  reduceInline(document.body);
+
+  new MutationObserver(function (records) {
+    records.forEach(function (record) {
+      record.addedNodes.forEach(reduceInline);
+    });
+  }).observe(document.body, {
+    childList: true,
+    subtree: true
+  });
+
+})();
+
+// ===== 전체 글씨 크기 축소 끝 =====
+
   window.addEventListener('hashchange', route);
   route();
 })();
