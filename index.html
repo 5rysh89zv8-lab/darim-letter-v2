@@ -1024,6 +1024,155 @@ $app.addEventListener('click', function (e) {
 
 // ===== 사용자 터치형 오프닝 끝 =====
 
+// ===== 다림의 편지 V2 통합 업데이트 시작 =====
+(function () {
+  var giftGoal = CONFIG.MIN_LETTERS_FOR_MAGNET;
+  var hiddenGoal = CONFIG.HIDDEN.length;
+  var lastN = openedCount(), lastH = hiddenCount();
+  var giftPending = false, hiddenPending = false;
+  var oldSave = save;
+
+  save = function () {
+    var n = openedCount(), h = hiddenCount();
+    if (lastN < giftGoal && n >= giftGoal && !state.magnetAt) giftPending = true;
+    if (lastH < hiddenGoal && h >= hiddenGoal) hiddenPending = true;
+    lastN = n; lastH = h;
+    return oldSave.apply(this, arguments);
+  };
+
+  var style = document.createElement('style');
+  style.textContent = `
+    .dl-r-card {position:relative;isolation:isolate}
+    .dl-r-card.earned {border-color:#c8102e}
+    .dl-r-card.dl-r-hidden {background:#fffcf3}
+    .dl-r-card.dl-r-hidden.earned {border-color:#b08c43}
+    .dl-r-card.dl-r-hidden strong {color:#98732c}
+    .dl-r-card.dl-r-hidden .dl-meter i {background:#b08c43}
+    .dl-r-icon {float:right;display:inline-block;font:normal 22px/1.6 sans-serif;transform:none}
+    .dl-count .dl-r-status {margin-top:9px;padding-top:8px;border-top:1px solid #e9dfce;font-size:12px;line-height:1.5;font-weight:700;color:#c8102e}
+    .dl-count.dl-r-hidden .dl-r-status {color:#98732c}
+    .dl-r-hidden-note {display:block;color:#98732c;font-weight:700;margin-top:7px;line-height:1.6}
+    .dl-bonus {margin:24px 0}
+    .dl-bonus > summary {position:relative;display:block;list-style:none;cursor:pointer;background:#fffdf7;border:1px solid #c9ae72;border-radius:10px;padding:14px 40px 14px 15px;color:#1f2a44}
+    .dl-bonus > summary::-webkit-details-marker {display:none}
+    .dl-bonus > summary:focus-visible {outline:2px solid #98732c;outline-offset:3px}
+    .dl-bonus > summary::after {content:'⌄';position:absolute;right:15px;top:50%;transform:translateY(-50%);color:#98732c;font-size:24px}
+    .dl-bonus[open] > summary::after {content:'⌃'}
+    .dl-bonus-label,.dl-bonus-title,.dl-bonus-sub {display:block}
+    .dl-bonus-label {font-size:10px;letter-spacing:1.5px;font-weight:700;color:#98732c}
+    .dl-bonus-title {font-size:17px;font-weight:700;line-height:1.5;margin-top:4px}
+    .dl-bonus-sub {font-size:12px;color:#98732c;margin-top:4px}
+    .dl-bonus-body {padding-top:8px}
+    .dl-bonus-body h2 {color:#98732c;font-size:19px}
+    .dl-bonus-body p {font-size:15px;line-height:1.7}
+    .dl-r-toast {position:fixed;z-index:9999;top:calc(12px + env(safe-area-inset-top,0px));left:12px;right:12px;max-width:460px;margin:0 auto;padding:16px 18px;background:#fffdf7;border:1px solid #d5c6aa;border-left:4px solid #c8102e;border-radius:12px;text-align:center;box-shadow:0 6px 24px #1f2a4433;animation:dlRGlow 1.4s ease;isolation:isolate}
+    .dl-r-toast.secret {border-left-color:#b08c43}
+    .dl-r-toast strong {display:block;color:#c8102e;font-size:16px;line-height:1.5}
+    .dl-r-toast.secret strong {color:#98732c}
+    .dl-r-toast p {font-size:13px;line-height:1.6;color:#1f2a44;margin:7px 0 0}
+    .dl-r-toast-icon {display:inline-block;font:normal 38px/1.25 sans-serif;margin-bottom:6px;animation:dlRBounce .8s ease both}
+    .dl-r-close {position:absolute;top:4px;right:6px;width:40px;height:40px;border:0;background:transparent;font-size:24px;color:#86735c;cursor:pointer}
+    .dl-r-particle {position:absolute;left:50%;top:30px;font:normal 13px sans-serif;color:var(--c);opacity:0;pointer-events:none;animation:dlRBurst 1.3s ease-out both}
+    @keyframes dlRBounce {0%,100%{transform:scale(1)}45%{transform:translateY(-5px) scale(1.22)}75%{transform:scale(.96)}}
+    @keyframes dlRGlow {0%,100%{box-shadow:0 6px 24px #1f2a4433}45%{box-shadow:0 0 26px #d5b77899}}
+    @keyframes dlRBurst {0%{opacity:0;transform:translate(0,0)}25%,60%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y))}}
+    @media(max-width:350px){.dl-r-icon{font-size:17px}.dl-bonus-title{font-size:15px}}
+    @media(prefers-reduced-motion:reduce){.dl-r-toast,.dl-r-toast-icon{animation:none}.dl-r-particle{display:none}}
+  `;
+  document.head.appendChild(style);
+
+  function particles(hidden) {
+    if (reduce) return '';
+    var colors = hidden ? ['#b08c43','#d5b778','#98732c'] : ['#c8102e','#1f2a44','#d5b778'];
+    var out = '';
+    for (var i = 0; i < 16; i++) {
+      var a = i * Math.PI / 8, d = 35 + (i % 4) * 15;
+      out += '<i class="dl-r-particle" aria-hidden="true" style="--x:' + Math.cos(a)*d + 'px;--y:' + Math.sin(a)*d + 'px;--c:' + colors[i%3] + '">' + (hidden?'✦':'▪') + '</i>';
+    }
+    return out;
+  }
+
+  function showReward(hidden) {
+    if (hidden ? !hiddenPending : !giftPending) return;
+    var hash = location.hash;
+    setTimeout(function () {
+      if (location.hash !== hash || (hidden ? !hiddenPending : !giftPending)) return;
+      if (hidden) hiddenPending = false; else giftPending = false;
+      var old = $app.querySelector('.dl-r-toast');
+      if (old) old.remove();
+      var box = document.createElement('div');
+      box.className = 'dl-r-toast' + (hidden ? ' secret' : '');
+      box.innerHTML = '<button type="button" class="dl-r-close" aria-label="축하 알림 닫기">×</button>' +
+        '<div role="status"><div class="dl-r-toast-icon" aria-hidden="true">' + (hidden?'✦':'🎁') + '</div><strong>' +
+        (hidden?'7개의 숨은 이야기를 모두 찾았어요!<br>배달부님의 숨은 선물을 발견했어요!':'편지 3통 달성!<br>배달부님만을 위한 선물이 준비됐어요!') +
+        '</strong><p>예술촌 1층에서 도착 확인 후 ' + (hidden?'숨은 선물을':'선물을') + ' 받아 가세요.</p></div>' + particles(hidden);
+      $app.appendChild(box);
+      box.querySelector('.dl-r-close').addEventListener('click', function(){box.remove();});
+      setTimeout(function(){box.remove();},5000);
+    },0);
+  }
+
+  // 기존 봉투 개봉이 끝나 편지 본문이 만들어질 때만 알림 실행
+  var oldLetter = letterHTML, oldStory = storyHTML;
+  letterHTML = function () {
+    var html = oldLetter.apply(this, arguments);
+    if (giftPending) showReward(false);
+    return html;
+  };
+  storyHTML = function () {
+    var html = oldStory.apply(this, arguments);
+    if (hiddenPending) showReward(true);
+    return html;
+  };
+
+  progressHTML = function (n,h) {
+    function card(label,value,total,hidden) {
+      var goal = hidden ? hiddenGoal : giftGoal;
+      var done = value >= goal;
+      var status = hidden ? (done?'숨은 선물 발견!':'숨은 선물까지 '+(goal-value)+'개') :
+        (state.magnetAt?'선물 수령 완료':done?'선물 수령 가능!':'선물까지 '+(goal-value)+'통');
+      return '<div class="dl-count dl-r-card'+(hidden?' hidden dl-r-hidden':'')+(done?' earned':'')+(!hidden&&pendingBag&&!reduce?' dl-bagflash':'')+'">'+
+        '<span>'+label+'</span><strong>'+value+' / '+total+'<i class="dl-r-icon" aria-hidden="true">'+(hidden?'✦':'🎁')+'</i></strong>'+
+        '<div class="dl-meter" role="progressbar" aria-label="'+label+'" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+value+'"><i style="width:'+(100*value/total)+'%"></i></div>'+
+        '<span class="dl-r-status">'+status+'</span></div>';
+    }
+    var title = state.magnetAt?'배달부님의 선물 수령 완료!':n>=giftGoal?'편지 3통 달성! 배달부님만을 위한 선물이 준비됐어요!':'편지 3통을 모으면 선물을 받을 수 있어요!';
+    var desc = ((n>=giftGoal&&!state.magnetAt)||h>=hiddenGoal)?'예술촌 1층에서 도착 확인 후 선물을 받아 가세요.':state.magnetAt?'이 기기에서 이미 선물 지급 확인을 마쳤어요.':'';
+    return '<div class="dl-progress">'+card('수집한 편지',n,S.length,false)+card('숨은 이야기',h,hiddenGoal,true)+'</div><div class="dl-reward"><strong>'+title+'</strong>'+(h>=hiddenGoal?'<span class="dl-r-hidden-note">✦ 7개의 숨은 이야기를 모두 찾았어요! 숨은 선물도 받아 가세요.</span>':'')+desc+'</div>';
+  };
+
+  // 기존 숨은 우체통 사진 목록을 그대로 접기·펼치기로 감싸기
+  var oldMap = vMap;
+  vMap = function () {
+    var html = oldMap();
+    var start = html.indexOf('<h2>숨은 우체통 ');
+    var list = html.indexOf('<div class="card"><ul class="hid grid">',start);
+    var end = html.indexOf('<h2>마지막 배달지</h2>',list);
+    if (start < 0 || list < 0 || end < 0) return html;
+    return html.slice(0,start)+'<details class="dl-bonus"><summary><span class="dl-bonus-label">✦ BONUS MISSION</span><span class="dl-bonus-title">특별 임무 : 7개의 숨은 이야기</span><span class="dl-bonus-sub">숨은 이야기 '+hiddenCount()+' / '+hiddenGoal+(hiddenCount()>=hiddenGoal?' · 숨은 선물 발견!':' · 숨은 선물 찾기')+'</span></summary><div class="dl-bonus-body"><h2>이야기 속에 선물이 숨어 있어요!</h2><p>거리 곳곳에 숨겨진 일곱 개의 이야기.<br>모든 이야기를 발견한 배달부님에게는 또 하나의 선물이 기다리고 있답니다.</p><p class="muted">우체통을 찾았다면 사진을 눌러 단서를 입력해 보세요.</p>'+html.slice(list,end)+'</div></details>'+html.slice(end);
+  };
+
+  var oldDone = vDone;
+  vDone = function () {
+    var html = oldDone().replace('기념 마그넷 받기','배달부님의 선물 받기').replace('기념 마그넷은 편지 ','배달부님의 선물은 편지 ');
+    if (state.arrivedAt && hiddenCount() >= hiddenGoal) {
+      html = html.replace('<a class="btn navy" href="#reply" style="margin-top:12px">','<div class="dl-reward" style="border-left-color:#b08c43"><strong style="color:#98732c">✦ 배달부님의 숨은 선물 발견!</strong>이 화면을 예술촌 직원에게 보여 주세요.</div><a class="btn navy" href="#reply" style="margin-top:12px">');
+    }
+    return html;
+  };
+
+  // 개봉 도중 배달 가방으로 이동한 경우에도 달성 안내 표시
+  var oldRoute = route;
+  route = function () {
+    oldRoute.apply(this, arguments);
+    if (location.hash === '#map') {
+      if (giftPending) showReward(false);
+      else if (hiddenPending) showReward(true);
+    }
+  };
+})();
+// ===== 다림의 편지 V2 통합 업데이트 끝 =====
+
   window.addEventListener('hashchange', route);
   route();
 })();
