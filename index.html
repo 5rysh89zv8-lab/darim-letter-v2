@@ -1027,7 +1027,7 @@ $app.addEventListener('click', function (e) {
 // ===== 다림의 편지 V2 통합 업데이트 시작 =====
 (function () {
   var giftGoal = CONFIG.MIN_LETTERS_FOR_MAGNET;
-  var hiddenGoal = CONFIG.HIDDEN.length;
+  delete CONFIG.HIDDEN[2]; delete CONFIG.HIDDEN_PHOTOS[2]; var hiddenGoal = CONFIG.HIDDEN.filter(Boolean).length;
   var lastN = openedCount(), lastH = hiddenCount();
   var giftPending = false, hiddenPending = false;
   var oldSave = save;
@@ -1140,7 +1140,7 @@ $app.addEventListener('click', function (e) {
       box.className = 'dl-r-toast' + (hidden ? ' secret' : '');
       box.innerHTML = '<button type="button" class="dl-r-close" aria-label="축하 알림 닫기">×</button>' +
         '<div role="status"><div class="dl-r-toast-icon" aria-hidden="true">' + (hidden?'✦':'🎁') + '</div><strong>' +
-        (hidden?'7개의 숨은 이야기를 모두 찾았어요!<br>배달부님의 숨은 선물을 발견했어요!':'편지 3통 달성!<br>배달부님만을 위한 선물이 준비됐어요!') +
+        (hidden?'6개의 숨은 이야기를 모두 찾았어요!<br>배달부님의 숨은 선물을 발견했어요!':'편지 3통 달성!<br>배달부님만을 위한 선물이 준비됐어요!') +
         '</strong><p>예술촌 1층에서 도착 확인 후 ' + (hidden?'숨은 선물을':'선물을') + ' 받아 가세요.</p></div>' + particles(hidden);
       $app.appendChild(box);
       box.querySelector('.dl-r-close').addEventListener('click', function(){box.remove();});
@@ -1174,7 +1174,7 @@ $app.addEventListener('click', function (e) {
     }
     var title = state.magnetAt?'배달부님의 선물 수령 완료!':n>=giftGoal?'편지 3통 달성! 배달부님만을 위한 선물이 준비됐어요!':'편지 3통을 모으면 선물을 받을 수 있어요!';
     var desc = ((n>=giftGoal&&!state.magnetAt)||h>=hiddenGoal)?'예술촌 1층에서 도착 확인 후 선물을 받아 가세요.':state.magnetAt?'이 기기에서 이미 선물 지급 확인을 마쳤어요.':'';
-    return '<div class="dl-progress">'+card('수집한 편지',n,S.length,false)+card('숨은 이야기',h,hiddenGoal,true)+'</div><div class="dl-reward"><strong>'+title+'</strong>'+(h>=hiddenGoal?'<span class="dl-r-hidden-note">✦ 7개의 숨은 이야기를 모두 찾았어요! 숨은 선물도 받아 가세요.</span>':'')+desc+'</div>';
+    return '<div class="dl-progress">'+card('수집한 편지',n,S.length,false)+card('숨은 이야기',h,hiddenGoal,true)+'</div><div class="dl-reward"><strong>'+title+'</strong>'+(h>=hiddenGoal?'<span class="dl-r-hidden-note">✦ 6개의 숨은 이야기를 모두 찾았어요! 숨은 선물도 받아 가세요.</span>':'')+desc+'</div>';
   };
 
   // 기존 숨은 우체통 사진 목록을 그대로 접기·펼치기로 감싸기
@@ -1185,7 +1185,7 @@ $app.addEventListener('click', function (e) {
     var list = html.indexOf('<div class="card"><ul class="hid grid">',start);
     var end = html.indexOf('<h2>마지막 배달지</h2>',list);
     if (start < 0 || list < 0 || end < 0) return html;
-    return html.slice(0,start)+'<details class="dl-bonus"><summary><span class="dl-bonus-label">✦ BONUS MISSION</span><span class="dl-bonus-title">특별 임무 : 7개의 숨은 이야기</span><span class="dl-bonus-sub">숨은 이야기 '+hiddenCount()+' / '+hiddenGoal+(hiddenCount()>=hiddenGoal?' · 숨은 선물 발견!':' · 숨은 선물 찾기')+'</span></summary><div class="dl-bonus-body"><h2>이야기 속에 선물이 숨어 있어요!</h2><p>거리 곳곳에 숨겨진 일곱 개의 이야기.<br>모든 이야기를 발견한 배달부님에게는 또 하나의 선물이 기다리고 있답니다.</p><p class="muted">우체통을 찾았다면 사진을 눌러 단서를 입력해 보세요.</p>'+html.slice(list,end)+'</div></details>'+html.slice(end);
+    return html.slice(0,start)+'<details class="dl-bonus"><summary><span class="dl-bonus-label">✦ BONUS MISSION</span><span class="dl-bonus-title">특별 임무 : 6개의 숨은 이야기</span><span class="dl-bonus-sub">숨은 이야기 '+hiddenCount()+' / '+hiddenGoal+(hiddenCount()>=hiddenGoal?' · 숨은 선물 발견!':' · 숨은 선물 찾기')+'</span></summary><div class="dl-bonus-body"><h2>이야기 속에 선물이 숨어 있어요!</h2><p>거리 곳곳에 숨겨진 여섯 개의 이야기.<br>모든 이야기를 발견한 배달부님에게는 또 하나의 선물이 기다리고 있답니다.</p><p class="muted">우체통을 찾았다면 사진을 눌러 단서를 입력해 보세요.</p>'+html.slice(list,end)+'</div></details>'+html.slice(end);
   };
 
   var oldDone = vDone;
