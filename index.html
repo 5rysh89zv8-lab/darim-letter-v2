@@ -1052,21 +1052,55 @@ $app.addEventListener('click', function (e) {
     .dl-count .dl-r-status {margin-top:9px;padding-top:8px;border-top:1px solid #e9dfce;font-size:12px;line-height:1.5;font-weight:700;color:#c8102e}
     .dl-count.dl-r-hidden .dl-r-status {color:#98732c}
     .dl-r-hidden-note {display:block;color:#98732c;font-weight:700;margin-top:7px;line-height:1.6}
-    .dl-bonus {margin:24px 0;background:#ffffff;border:1px solid #c9ae72;border-radius:10px;overflow:hidden}
+    .dl-bonus {margin:24px 0;background:#ffffff;border:1px solid #c9ae72;border-radius:10px;overflow:hidden;position:relative;animation:dlBonusGlow 2.4s ease-in-out infinite}
     .dl-bonus > summary {position:relative;display:block;list-style:none;cursor:pointer;background:#ffffff;border:0;padding:14px 40px 14px 15px;color:#1f2a44}
     .dl-bonus > summary::-webkit-details-marker {display:none}
     .dl-bonus > summary:focus-visible {outline:2px solid #98732c;outline-offset:3px}
     .dl-bonus > summary::after {content:'⌄';position:absolute;right:15px;top:50%;transform:translateY(-50%);color:#98732c;font-size:24px}
     .dl-bonus[open] > summary::after {content:'⌃'}
     .dl-bonus-label,.dl-bonus-title,.dl-bonus-sub {display:block}
-    .dl-bonus-label {font-size:10px;letter-spacing:1.5px;font-weight:700;color:#98732c}
-    .dl-bonus-title {font-size:17px;font-weight:700;line-height:1.5;margin-top:4px}
+    .dl-bonus-label {font-size:10px;letter-spacing:1.5px;font-weight:700;color:#98732c;animation:dlBonusTwinkle 1.8s ease-in-out infinite}
+    .dl-bonus-title {font-size:17px;font-weight:700;line-height:1.5;margin-top:4px;animation:dlBonusTextGlow 2.4s ease-in-out infinite}
     .dl-bonus-sub {font-size:12px;color:#98732c;margin-top:4px}
     .dl-bonus-body {padding:14px 15px 16px;border-top:1px solid #e6d8bf}
 .dl-bonus-body h2 {margin-top:0}
 .dl-bonus-body .card {border:0;background:transparent;padding:0;margin:12px 0 0}
     .dl-bonus-body h2 {color:#98732c;font-size:19px}
     .dl-bonus-body p {font-size:15px;line-height:1.7}
+   @keyframes dlBonusGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(213,183,120,0);
+  }
+  50% {
+    box-shadow: 0 0 12px rgba(213,183,120,.35), 0 0 24px rgba(213,183,120,.18);
+  }
+}
+
+@keyframes dlBonusTwinkle {
+  0%, 100% {
+    opacity: 1;
+    text-shadow: none;
+  }
+  50% {
+    opacity: .92;
+    text-shadow: 0 0 6px rgba(213,183,120,.55), 0 0 10px rgba(213,183,120,.3);
+  }
+}
+
+@keyframes dlBonusTextGlow {
+  0%, 100% {
+    text-shadow: none;
+  }
+  50% {
+    text-shadow: 0 0 8px rgba(213,183,120,.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-bonus, .dl-bonus-label, .dl-bonus-title {
+    animation: none;
+  }
+}
     .dl-r-toast {position:fixed;z-index:9999;top:calc(12px + env(safe-area-inset-top,0px));left:12px;right:12px;max-width:460px;margin:0 auto;padding:16px 18px;background:#fffdf7;border:1px solid #d5c6aa;border-left:4px solid #c8102e;border-radius:12px;text-align:center;box-shadow:0 6px 24px #1f2a4433;animation:dlRGlow 1.4s ease;isolation:isolate}
     .dl-r-toast.secret {border-left-color:#b08c43}
     .dl-r-toast strong {display:block;color:#c8102e;font-size:16px;line-height:1.5}
