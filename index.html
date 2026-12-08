@@ -441,7 +441,16 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
 .dl-mini{position:relative;height:224px;max-width:260px;margin:10px auto;isolation:isolate;overflow:hidden}.dl-mini .dl-env-back,.dl-mini .dl-env-front,.dl-mini .dl-env-flap{visibility:visible;top:88px;width:85%;height:110px}.dl-mini .dl-env-flap{height:68px;animation:dl-miniflap .9s linear both}.dl-mini .dl-env-seal{visibility:visible;top:139px;animation:dl-seal .13s .08s both}.dl-mini-paper{position:absolute;left:50%;top:103px;translate:-50% 0;width:70%;height:92px;border:1px solid #d5c6aa;background:#fffdf7;z-index:2;text-align:center;padding:10px;font:700 14px var(--serif);animation:dl-minipaper .9s ease both}.dl-mini-paper span{opacity:0;animation:dl-show .2s .55s both}@keyframes dl-miniflap{0%,12%{transform:scaleY(1);z-index:5}25%{transform:scaleY(0);z-index:5}26%{z-index:1}40%,100%{transform:scaleY(-1);z-index:1}}@keyframes dl-minipaper{0%,40%{transform:translateY(0);z-index:2}90%,100%{transform:translateY(-91px);z-index:2}}
 @media(max-width:350px){.dl-face,.dl-bottom{padding:16px 8px}.dl-paper h1{font-size:26px}.dl-count{padding:12px 9px}.st{padding:10px 8px;gap:8px}.chip{padding:4px 6px}}
 @media(prefers-reduced-motion:reduce){.dl-hero.is-opening .dl-paper,.dl-hero.is-opening .dl-top,.dl-hero.is-opening .dl-bottom>*,.dl-hero.is-opening .dl-start,.dl-hero.is-opening .dl-sub,.dl-bagflash,.dl-bagflash:after,.dl-found:before,.dl-stamping{animation:none!important}.dl-hero.is-opening .dl-env-back,.dl-hero.is-opening .dl-env-front,.dl-hero.is-opening .dl-env-flap,.dl-hero.is-opening .dl-env-seal,.dl-hero.is-opening .dl-opening-note{display:none!important}}
-
+details.dl-completed {
+  border-color: #C8102E;
+}
+details.dl-completed summary {
+  background: #C8102E;
+  color: #FFFFFF;
+}
+details.dl-completed summary::after {
+  color: #FFFFFF;
+}
 </style>
 </head>
 <body>
@@ -631,7 +640,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       progressHTML(n, hiddenCount()) +
       '<p class="muted" style="font-size:15px">그림 우체통 앞에서 번호를 눌러 단서를 입력하세요.</p>' +
       (CONFIG.MAP_IMG ? '<details class="mapbox"><summary>배달 지도 확인하기</summary>' + mapImg() + '</details>' : '') +
-      '<h2>남은 배달 정거장 ('+(S.length-n)+'곳)</h2>'+(list?'<ul class="st-list">'+list+'</ul>':'<p class="card" style="color:#c8102e;font-weight:bold;">모든 편지를 수집했어요!</p>')+(n?'<details class="mapbox"><summary>수집 완료한 편지 ('+n+'통)</summary><div style="padding:0 12px 12px;"><ul class="st-list">'+completedList+'</ul></div></details>':'')+
+      '<h2>남은 배달 정거장 ('+(S.length-n)+'곳)</h2>'+(list?'<ul class="st-list">'+list+'</ul>':'<p class="card" style="color:#c8102e;font-weight:bold;">모든 편지를 수집했어요!</p>')+(n?'<details class="mapbox dl-completed"><summary>수집 완료한 편지 ('+n+'통)</summary><div style="padding:12px;"><ul class="st-list">'+completedList+'</ul></div></details>':'')+
       '<h2>정원을 찾아 주세요</h2>' +
       '<div class="env-card"><div class="inner"><p style="margin-bottom:4px">사진관 주인 <b>정원</b>을 닮은 우체통이 이 거리에 있어요.</p><ul class="clues">' + clues + '</ul>' +
       '<a class="btn ghost" href="#reply" style="margin-top:14px">정원에게 답장하기</a></div></div>' +
