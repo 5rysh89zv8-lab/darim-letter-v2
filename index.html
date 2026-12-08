@@ -594,7 +594,7 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
     return '<div class="dl-progress">' + count('수집한 편지',n,S.length,false) + count('숨은 이야기',h,CONFIG.HIDDEN.length,true) + '</div>' +
       '<div class="dl-reward"><strong>' + (state.magnetAt ? '기념 마그넷 지급 완료' : n >= need ? '기념 마그넷 수집 조건 달성!' : '마그넷까지 편지 ' + (need-n) + '통') + '</strong>' + (state.magnetAt ? '이 기기에서 이미 지급 확인을 마쳤어요.' : n >= need ? '예술촌 1층에서 도착 확인 후 직원에게 보여 주세요.' : '일반 편지 ' + need + '통 이상 모아 예술촌에 방문해 주세요.') + '</div>';
   }
-  function miniEnvelope() { return '<div class="dl-mini" aria-hidden="true"><div class="dl-mini-paper"><span>다림의 편지</span></div>' + envelopeParts() + '</div><p class="sr">편지가 열립니다</p>'; }
+function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><div class="dl-mini-paper"><span>' + esc(name) + '의 편지</span></div>' + envelopeParts() + '</div><p class="sr">편지가 열립니다</p>'; }
 
   /* ---------- 화면 ---------- */
   function vHome() {
@@ -814,7 +814,7 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
           document.getElementById('hdrProg').textContent = '배달 가방 ' + openedCount() + '/' + S.length;
           var box = document.getElementById('lockBox');
           if (reduce) { box.outerHTML = letterHTML(s, false); return; }
-          box.innerHTML = miniEnvelope();
+          box.innerHTML = miniEnvelope(s.name);
           setTimeout(function () { if (box.isConnected && document.getElementById('lockBox') === box) box.outerHTML = letterHTML(s, true); }, 900);
         } else {
           var k = 's' + sid; state.tries[k] = (state.tries[k] || 0) + 1; save();
