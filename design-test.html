@@ -558,6 +558,18 @@ body .dl-bonus-body{background:#fffdf9}
   var KEY = 'darim-letter.design.v3';
   var S = CONFIG.STATIONS;
   var params = new URLSearchParams(location.search);
+  // Explicit reset link clears only this V3 test's saved progress, once.
+  if (params.get('reset') === '1') {
+    try {
+      localStorage.removeItem(KEY);
+      localStorage.removeItem('darim-letter.intro.design.v3');
+    } catch (e) {}
+    try { sessionStorage.removeItem('darim-letter.design.v3.mapview'); } catch (e) {}
+    params.delete('reset');
+    params.delete('demo');
+    var rest = params.toString();
+    history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + '#home');
+  }
   var DEMO = params.get('demo'); // 시연용(기기에 저장 안 함): ?demo=1 편지 4통+도착, ?demo=2 편지 1통+도착, ?demo=9 전부 열림+도착
 
   /* ---------- 상태 (localStorage, 실패해도 메모리로 동작) ---------- */
