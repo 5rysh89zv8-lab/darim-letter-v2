@@ -485,10 +485,18 @@ h1{font-size:26px}h2{font-size:19px;margin:24px 0 12px}h3{font-size:17px}
 .v3-mission-copy b{box-shadow:inset 0 -.42em #f4c5ca}
 .dl-paper h1{font-family:var(--serif)}
 .dl-paper h1.sr{margin:0;padding:0;border:0;clip-path:inset(50%);white-space:nowrap}
-.dl-hero .dl-stage{overflow:hidden}
-.dl-hero .dl-paper{grid-template-rows:1fr 1fr}
-.dl-hero .dl-face,.dl-hero .dl-bottom{min-height:150px}
-.dl-hero .dl-bottom{border-top:0}
+.dl-hero .dl-stage{overflow:hidden;padding:10px 5px 12px}
+.dl-hero .dl-paper{grid-template-rows:auto auto;gap:0;filter:drop-shadow(0 4px 6px #66523314)}
+.dl-hero .dl-face,.dl-hero .dl-bottom{min-height:0;justify-content:flex-start;align-items:center}
+.dl-hero .dl-face{padding:23px 12px 0;border-bottom:0}
+.dl-hero .dl-face.dl-reverse{padding:10px;border:1px solid #d5c6aa}
+.dl-hero .dl-bottom{padding:12px 12px 23px;border-top:0;box-shadow:none}
+.dl-hero .dl-kicker{margin:0 0 14px}
+.dl-hero .dl-paper p:not(.dl-kicker){line-height:1.65}
+.dl-hero .dl-ending{margin:15px 0 0;line-height:1.5}
+.dl-hero.is-waiting .dl-stage,.dl-hero.is-opening .dl-stage{min-height:290px}
+.dl-hero.is-waiting .dl-env-back,.dl-hero.is-waiting .dl-env-front,.dl-hero.is-waiting .dl-env-flap,.dl-hero.is-opening .dl-env-back,.dl-hero.is-opening .dl-env-front,.dl-hero.is-opening .dl-env-flap{top:calc(50% - 16px)}
+.dl-hero.is-waiting .dl-env-seal,.dl-hero.is-opening .dl-env-seal{top:calc(50% + 49px)}
 .dl-paper{max-width:310px}
 .dl-face,.dl-bottom{background:#fffdf7}
 .dl-sub{color:#665d52}
