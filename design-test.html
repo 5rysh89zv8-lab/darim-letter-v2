@@ -532,13 +532,13 @@ body .dl-bonus-body{background:#fffdf9}
 .st-list.st-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:start}
 .st-grid li{min-width:0;min-height:0;width:100%;margin:0;aspect-ratio:2/3}
 .st-grid li+li{margin-top:0}
-.st-grid .st{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 2.4em;align-items:stretch;aspect-ratio:2/3;width:100%;height:100%;min-height:0;min-width:0;padding:0;gap:0;overflow:hidden;font-size:max(14px,min(4vw,18px))}
+.st-grid .st{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 1.65em;align-items:stretch;aspect-ratio:2/3;width:100%;height:100%;min-height:0;min-width:0;padding:0;gap:0;overflow:hidden;font-size:max(14px,min(4vw,18px))}
 .st-grid .st .tb{position:relative;display:block;width:100%;height:100%;min-height:0;min-width:0;overflow:hidden;background:#f1e9dc}
 .st-grid .st .tb img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:contain;object-position:center;border-radius:0}
 .st-grid .st .tb b{left:3px;top:3px;z-index:2;width:22px;height:22px;font-size:12px}
 .st-grid .st .num{position:absolute;top:3px;left:3px;width:22px;height:22px;z-index:2;font-size:12px}
 .st-grid .st .txt{position:relative;z-index:1;flex:1 1 auto;display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-width:0;min-height:0;padding:2px 3px;background:#fffdf9;overflow-wrap:anywhere;word-break:normal}
-.st-grid .st .nm{font-size:inherit;line-height:1.12;font-weight:800}
+.st-grid .st .nm{font-size:var(--station-name-size,inherit);line-height:1.12;font-weight:800;white-space:nowrap;overflow-wrap:normal;word-break:normal;flex:0 0 auto;width:max-content;max-width:none}
 .st-grid .st .pl{display:none}
 .st-grid .st .chip{position:absolute;right:3px;top:3px;z-index:2;font-size:clamp(9px,2.4vw,11px);padding:2px 4px;margin:0}
 @media(max-width:350px){.st-list.st-grid{gap:5px}.st-grid .st{font-size:14px}.st-grid .st .txt{padding:1px 2px}.st-grid .st .tb b{width:19px;height:19px;font-size:11px}.st-grid .st .chip{padding:2px 3px}}
@@ -1295,6 +1295,36 @@ $app.addEventListener('click', function (e) {
   };
 
   // 개봉 도중 배달 가방으로 이동한 경우에도 달성 안내 표시
+  var stationNameObserver = null;
+  function fitStationNames() {
+    $app.querySelectorAll('.st-grid .st .nm').forEach(function (name) {
+      var parent = name.parentElement;
+      var style = getComputedStyle(parent);
+      var available = parent.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      if (available <= 0) return;
+      name.style.removeProperty('--station-name-size');
+      var initial = parseFloat(getComputedStyle(name).fontSize);
+      var natural = name.getBoundingClientRect().width;
+      if (natural > available) {
+        var size = Math.floor(initial * available / natural * 10) / 10;
+        name.style.setProperty('--station-name-size', size + 'px');
+        while (name.getBoundingClientRect().width > available && size > 1) {
+          size = Math.round((size - 0.1)*10)/10;
+          name.style.setProperty('--station-name-size', size + 'px');
+        }
+      }
+    });
+  }
+  function watchStationNames() {
+    if (stationNameObserver) stationNameObserver.disconnect();
+    fitStationNames();
+    if (typeof ResizeObserver === 'function') {
+      stationNameObserver = new ResizeObserver(fitStationNames);
+      $app.querySelectorAll('.st-grid .st .txt').forEach(function (el) { stationNameObserver.observe(el); });
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitStationNames);
+  }
+  window.addEventListener('resize', fitStationNames);
   var oldRoute = route;
   var lastHash = '', bonusOpen = false;
   route = function () {
@@ -1302,6 +1332,7 @@ $app.addEventListener('click', function (e) {
     var prior = $app.querySelector('.dl-bonus');
     if (prior) bonusOpen = prior.open;
     oldRoute.apply(this, arguments);
+    watchStationNames();
     lastHash = location.hash;
     if (location.hash === '#map' || location.hash === '#garden') {
       var bonus = $app.querySelector('.dl-bonus');
