@@ -741,7 +741,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
     return '<div class="' + (animate ? 'letter-in' : '') + '" id="letterBox">' + ls +
       '<p class="ask">이 편지를 예술촌까지 가져다주실래요?</p>' +
       (s.note ? '<p class="note">' + esc(s.note) + '</p>' : '') +
-      '<div class="stack" style="margin-top:16px"><a class="btn navy" href="#map">배달 가방에 담기</a>' +
+      '<div class="stack" style="margin-top:16px"><a class="btn" href="design-map.html?station=' + s.id + '">실시간 배달 지도 보기 →</a><a class="btn navy" href="#map">배달 가방에 담기</a>' +
       (next ? '<a class="btn ghost" href="#s' + next + '">다음 미개봉 정거장 ' + next + '번 보기</a>' : '<a class="btn" href="#arrive">예술촌으로 가기</a>') +
       '</div></div>';
   }
@@ -766,7 +766,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       '<div class="msg ' + (tries >= 2 ? 'hint' : '') + '" id="msg" role="status">' + (tries >= 2 ? '살짝 힌트: ' + esc(s.hint) : '') + '</div>' +
       '<button class="btn" type="submit">편지봉투 열기</button>' +
       '</form>' +
-      '<div class="nav-st"><a class="btn ghost" href="#map">배달 가방</a></div></div>';
+      '<div class="stack" style="margin-top:20px"><a class="btn ghost" href="#map">배달 가방</a><a class="btn ghost" href="design-map.html?station=' + s.id + '">실시간 배달 지도 보기</a></div></div>';
   }
 
   function storyHTML(h, animate) {
