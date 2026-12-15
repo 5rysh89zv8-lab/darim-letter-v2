@@ -527,6 +527,21 @@ body .dl-bonus-body{background:#fffdf9}
 .v3-test-note{color:#665d52;font-size:13px}
 @media(max-width:350px){.wrap{padding-left:16px;padding-right:16px}.v3-route{font-size:9px}.v3-route b{font-size:11px}.st .nm{font-size:14px}}
 
+
+/* V3: remaining stations use the same three-column photo-first structure as hidden stations. */
+.st-list.st-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
+.st-grid li{min-width:0;margin:0}
+.st-grid li+li{margin-top:0}
+.st-grid .st{display:flex;flex-direction:column;align-items:stretch;gap:5px;height:100%;min-height:0;padding:6px;min-width:0}
+.st-grid .st .tb{flex:none;width:100%;height:auto;aspect-ratio:3/4;position:relative}
+.st-grid .st .tb img{width:100%;height:100%;object-fit:cover}
+.st-grid .st .tb b{left:3px;top:3px}
+.st-grid .st .num{flex:none;width:100%;height:auto;aspect-ratio:3/4;border-radius:3px}
+.st-grid .st .txt{flex:1;min-width:0;overflow-wrap:anywhere;word-break:keep-all}
+.st-grid .st .nm{font-size:14px;line-height:1.35}
+.st-grid .st .pl{font-size:12px;line-height:1.4;margin-top:3px}
+.st-grid .st .chip{align-self:flex-start;font-size:11px;padding:2px 5px;margin-top:2px}
+@media(max-width:350px){.st-list.st-grid{gap:6px}.st-grid .st{padding:4px;gap:4px}.st-grid .st .nm{font-size:13px}.st-grid .st .pl{font-size:11px}}
 </style>
 </head>
 <body>
@@ -715,7 +730,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       progressHTML(n, hiddenCount()) +
       '<p class="muted" style="font-size:15px">그림 우체통 앞에서 번호를 눌러 단서를 입력하세요.</p>' +
       '<a class="btn ghost" style="margin:14px 0 16px" href="design-map.html">실시간 배달 지도 보기</a>' +
-      '<h2>남은 배달 정거장 ('+(S.length-n)+'곳)</h2>'+(list?'<ul class="st-list">'+list+'</ul>':'<p class="card" style="color:#c8102e;font-weight:bold;">모든 편지를 수집했어요!</p>')+(n?'<details class="mapbox dl-completed"><summary>수집 완료한 편지 ('+n+'통)</summary><div style="padding:12px;"><ul class="st-list">'+completedList+'</ul></div></details>':'')+
+      '<h2>남은 배달 정거장 ('+(S.length-n)+'곳)</h2>'+(list?'<ul class="st-list st-grid">'+list+'</ul>':'<p class="card" style="color:#c8102e;font-weight:bold;">모든 편지를 수집했어요!</p>')+(n?'<details class="mapbox dl-completed"><summary>수집 완료한 편지 ('+n+'통)</summary><div style="padding:12px;"><ul class="st-list">'+completedList+'</ul></div></details>':'')+
       '<h2 id="garden-clues" tabindex="-1" style="scroll-margin-top:96px">정원을 찾아 주세요</h2>' +
       '<div class="env-card"><div class="inner"><p style="margin-bottom:4px">사진관 주인 <b>정원</b>을 닮은 우체통이 이 거리에 있어요.</p><ul class="clues">' + clues + '</ul>' +
       '<a class="btn ghost" href="#reply" style="margin-top:14px">정원에게 배달하기</a></div></div>' +
