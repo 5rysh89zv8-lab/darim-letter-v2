@@ -613,8 +613,8 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       '<li><b>2</b><span>정거장 순서는 자유예요. 마음 가는 우체통부터 들러 주세요.</span></li>' +
       '<li><b>3</b><span>마지막 배달지는 <b style="display:inline;background:none;color:inherit;font-size:inherit">군산시민예술촌 1층</b>이에요. (' + esc(CONFIG.HOURS) + ') 마지막에 입력할 <b style="display:inline;background:none;color:inherit;font-size:inherit">도착 코드</b>는 거리에는 없고, 예술촌 1층 우편함 옆 포스터에만 있어요.</span></li>' +
       '</ul>' +
-      (CONFIG.MAP_IMG ? '<h2>배달 지도</h2><div class="env-card mapcard"><div class="inner">' + mapImg() + '<p class="cap">약도예요. 실제 거리와 모양은 조금 달라요.</p></div></div>' +
-        '<a class="btn" href="#map">편지 배달 시작하기</a>' : '') +
+      '<h2>배달 지도</h2><a class="btn ghost" href="map-test.html">실시간 배달 지도 보기</a><p class="cap">초원사진관·이성당 출발 추천 동선과 일반 정거장 위치를 확인하세요.</p>' +
+      '<a class="btn" href="#map">편지 배달 시작하기</a>' +
       '<footer class="f">이 페이지는 이름·연락처 등 개인정보를 저장하거나 보내지 않아요.<br>진행 상황은 이 휴대폰 브라우저에만 남아요.</footer>';
   }
 
@@ -639,7 +639,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
     return '<p class="eyebrow">DELIVERY BAG</p><h1 tabindex="-1" class="dl-map-title">나의 배달 가방</h1>' +
       progressHTML(n, hiddenCount()) +
       '<p class="muted" style="font-size:15px">그림 우체통 앞에서 번호를 눌러 단서를 입력하세요.</p>' +
-      (CONFIG.MAP_IMG ? '<details class="mapbox"><summary>배달 지도 확인하기</summary>' + mapImg() + '</details>' : '') +
+      '<a class="btn ghost" style="margin:14px 0 16px" href="map-test.html">실시간 배달 지도 보기</a>' +
       '<h2>남은 배달 정거장 ('+(S.length-n)+'곳)</h2>'+(list?'<ul class="st-list">'+list+'</ul>':'<p class="card" style="color:#c8102e;font-weight:bold;">모든 편지를 수집했어요!</p>')+(n?'<details class="mapbox dl-completed"><summary>수집 완료한 편지 ('+n+'통)</summary><div style="padding:12px;"><ul class="st-list">'+completedList+'</ul></div></details>':'')+
       '<h2>정원을 찾아 주세요</h2>' +
       '<div class="env-card"><div class="inner"><p style="margin-bottom:4px">사진관 주인 <b>정원</b>을 닮은 우체통이 이 거리에 있어요.</p><ul class="clues">' + clues + '</ul>' +
