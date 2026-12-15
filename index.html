@@ -1181,9 +1181,7 @@ $app.addEventListener('click', function (e) {
         '<div class="dl-meter" role="progressbar" aria-label="'+label+'" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+value+'"><i style="width:'+(100*value/total)+'%"></i></div>'+
         '<span class="dl-r-status">'+status+'</span></div>';
     }
-    var title = state.magnetAt?'배달부님의 선물 수령 완료!':n>=giftGoal?'편지 3통 달성! 배달부님만을 위한 선물이 준비됐어요!':'편지 3통을 모으면 선물을 받을 수 있어요!';
-    var desc = ((n>=giftGoal&&!state.magnetAt)||h>=hiddenGoal)?'예술촌 1층에서 도착 확인 후 선물을 받아 가세요.':state.magnetAt?'이 기기에서 이미 선물 지급 확인을 마쳤어요.':'';
-    return '<div class="dl-progress">'+card('수집한 편지',n,S.length,false)+card('숨은 이야기',h,hiddenGoal,true)+'</div><div class="dl-reward"><strong>'+title+'</strong>'+(h>=hiddenGoal?'<span class="dl-r-hidden-note">✦ 6개의 숨은 이야기를 모두 찾았어요! 숨은 선물도 받아 가세요.</span>':'')+desc+'</div>';
+    return '<div class="dl-progress">'+card('수집한 편지',n,S.length,false)+card('숨은 이야기',h,hiddenGoal,true)+'</div>';
   };
 
   // 기존 숨은 우체통 사진 목록을 그대로 접기·펼치기로 감싸기
