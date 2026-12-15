@@ -1297,23 +1297,35 @@ $app.addEventListener('click', function (e) {
   // 개봉 도중 배달 가방으로 이동한 경우에도 달성 안내 표시
   var stationNameObserver = null;
   function fitStationNames() {
-    $app.querySelectorAll('.st-grid .st .nm').forEach(function (name) {
-      var parent = name.parentElement;
-      var style = getComputedStyle(parent);
-      var available = parent.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-      if (available <= 0) return;
-      name.style.removeProperty('--station-name-size');
-      var initial = parseFloat(getComputedStyle(name).fontSize);
-      var natural = name.getBoundingClientRect().width;
-      if (natural > available) {
-        var size = Math.floor(initial * available / natural * 10) / 10;
-        name.style.setProperty('--station-name-size', size + 'px');
-        while (name.getBoundingClientRect().width > available && size > 1) {
-          size = Math.round((size - 0.1)*10)/10;
-          name.style.setProperty('--station-name-size', size + 'px');
-        }
-      }
-    });
+    var names = Array.from($app.querySelectorAll('.st-grid .st .nm'));
+    if (!names.length) return;
+    names.forEach(function (name) { name.style.removeProperty('--station-name-size'); });
+    var available = Math.min.apply(null, names.map(function (name) {
+      var parent = name.parentElement, style = getComputedStyle(parent);
+      return parent.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    }));
+    if (available <= 0) return;
+    var first = names[0], size = parseFloat(getComputedStyle(first).fontSize);
+    var probe = first.cloneNode(false);
+    probe.setAttribute('aria-hidden','true');
+    probe.style.position = 'absolute';
+    probe.style.visibility = 'hidden';
+    probe.style.pointerEvents = 'none';
+    first.parentElement.appendChild(probe);
+    function widest() {
+      probe.style.setProperty('--station-name-size',size+'px');
+      var maxWidth = 0;
+      S.forEach(function (s) {
+        probe.textContent = s.name;
+        maxWidth = Math.max(maxWidth,probe.getBoundingClientRect().width);
+      });
+      return maxWidth;
+    }
+    var natural = widest();
+    if (natural > available) size = Math.floor(size * available / natural * 10) / 10;
+    while (widest() > available && size > 1) size = Math.round((size - 0.1)*10)/10;
+    probe.remove();
+    names.forEach(function (name) { name.style.setProperty('--station-name-size',size+'px'); });
   }
   function watchStationNames() {
     if (stationNameObserver) stationNameObserver.disconnect();
