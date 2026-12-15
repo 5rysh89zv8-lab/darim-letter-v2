@@ -593,7 +593,7 @@ details.dl-completed summary::after {
       '<div class="dl-stage"><div class="dl-paper"><div class="dl-top"><div class="dl-face"><p class="dl-kicker">A LETTER FOR YOU</p><h1 tabindex="-1">다림의 편지</h1><p>그해 여름, 사진관 주인은<br>끝내 편지를 부치지 못했습니다.</p></div><div class="dl-face dl-reverse" aria-hidden="true"></div></div>' +
       '<div class="dl-bottom"><p>이번 겨울, 우체국거리의 우체통들도<br>저마다 못다 한 말을 품고 서 있어요.</p><strong class="dl-ending">배달부가 되어 주실래요?</strong><div class="dl-rule" aria-hidden="true"></div></div></div>' +
       '<div aria-hidden="true">' + envelopeParts() + '<p class="dl-opening-note">당신에게 편지가 도착했습니다.</p></div></div>' +
-      '<a class="btn dl-start" href="#map">' + (started ? '이어서 배달하기' : '편지 배달 시작하기') + ' →</a><p class="dl-sub">군산 우체통거리에서 시작되는 이야기</p></section>';
+      '<a class="btn dl-start" href="#map">' + (started ? '이어서 배달하기' : '편지 배달 시작하기') + ' →</a><a class="btn ghost dl-start" style="margin-top:10px" href="map-test.html">실시간 배달 지도 보기</a><p class="dl-sub">군산 우체통거리에서 시작되는 이야기</p></section>';
   }
   function progressHTML(n, h) {
     function count(label, value, total, hidden) {
@@ -613,7 +613,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       '<li><b>2</b><span>정거장 순서는 자유예요. 마음 가는 우체통부터 들러 주세요.</span></li>' +
       '<li><b>3</b><span>마지막 배달지는 <b style="display:inline;background:none;color:inherit;font-size:inherit">군산시민예술촌 1층</b>이에요. (' + esc(CONFIG.HOURS) + ') 마지막에 입력할 <b style="display:inline;background:none;color:inherit;font-size:inherit">도착 코드</b>는 거리에는 없고, 예술촌 1층 우편함 옆 포스터에만 있어요.</span></li>' +
       '</ul>' +
-      '<h2>배달 지도</h2><a class="btn ghost" href="map-test.html">실시간 배달 지도 보기</a><p class="cap">초원사진관·이성당 출발 추천 동선과 일반 정거장 위치를 확인하세요.</p>' +
+
       '<a class="btn" href="#map">편지 배달 시작하기</a>' +
       '<footer class="f">이 페이지는 이름·연락처 등 개인정보를 저장하거나 보내지 않아요.<br>진행 상황은 이 휴대폰 브라우저에만 남아요.</footer>';
   }
