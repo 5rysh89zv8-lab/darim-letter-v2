@@ -643,7 +643,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       '<h2>남은 배달 정거장 ('+(S.length-n)+'곳)</h2>'+(list?'<ul class="st-list">'+list+'</ul>':'<p class="card" style="color:#c8102e;font-weight:bold;">모든 편지를 수집했어요!</p>')+(n?'<details class="mapbox dl-completed"><summary>수집 완료한 편지 ('+n+'통)</summary><div style="padding:12px;"><ul class="st-list">'+completedList+'</ul></div></details>':'')+
       '<h2>정원을 찾아 주세요</h2>' +
       '<div class="env-card"><div class="inner"><p style="margin-bottom:4px">사진관 주인 <b>정원</b>을 닮은 우체통이 이 거리에 있어요.</p><ul class="clues">' + clues + '</ul>' +
-      '<a class="btn ghost" href="#reply" style="margin-top:14px">정원에게 답장하기</a></div></div>' +
+      '<a class="btn ghost" href="#reply" style="margin-top:14px">정원에게 배달하기</a></div></div>' +
       '<h2>숨은 우체통 ' + CONFIG.HIDDEN.length + '개</h2>' +
       '<p class="muted" style="font-size:16px">길에서 찾았다면 눌러서 단서를 넣어 보세요. 숨은 이야기가 열려요. (' + hiddenCount() + '/' + CONFIG.HIDDEN.length + ')</p>' +
       '<div class="card"><ul class="hid grid">' + hid + '</ul></div>' +
