@@ -461,9 +461,9 @@ details.dl-completed summary::after {
 /* V3 design-only theme */
 :root{--red:#CC1032;--navy:#1F2A44;--paper:#F3E8D6;--ink:#202020;--muted:#665D52;--line:#D5C5AE;--sky-soft:#F1E9DC;--airmail:repeating-linear-gradient(135deg,#CC1032 0 13px,#fff5e8 13px 17px,#CC1032 17px 30px,#fff5e8 30px 34px)}
 html{background:#f3e8d6;background-image:none}
-body{max-width:480px;min-height:100vh;margin:0 auto;border-left:12px solid transparent;border-right:12px solid transparent;background-color:#f3e8d6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.12' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(#f3e8d6,#f3e8d6),repeating-linear-gradient(45deg,#c5121c 0 18px,#fff4e5 18px 20px),repeating-linear-gradient(135deg,#c5121c 0 18px,#fff4e5 18px 20px);background-origin:padding-box,padding-box,border-box,border-box;background-clip:padding-box,padding-box,border-box,border-box;background-size:160px 160px,auto,12px 100%,12px 100%;background-position:0 0,0 0,left top,right top;background-repeat:repeat,no-repeat,no-repeat,no-repeat;box-shadow:0 0 24px #46141b40}
+body{max-width:480px;min-height:100vh;margin:0 auto;background-color:#f3e8d6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.12' filter='url(%23n)'/%3E%3C/svg%3E");background-size:160px 160px;background-repeat:repeat;box-shadow:0 0 24px #46141b40}
 @media(max-width:480px){body{max-width:100%}}
-.airmail{display:none}
+.airmail{display:block;height:8px;background:repeating-linear-gradient(135deg,#c5121c 0 18px,#fff4e5 18px 20px)}
 header.bar{background:#1f2a44;border-bottom:2px solid #202020}
 header.bar .brand,header.bar .prog{font-family:var(--sans);font-weight:800}
 header.bar .prog{color:#fff4e6}
