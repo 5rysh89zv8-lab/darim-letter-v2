@@ -543,7 +543,10 @@ body .dl-bonus-body{background:#fffdf9}
 .st-grid .st .chip{position:absolute;right:3px;top:3px;z-index:2;font-size:clamp(9px,2.4vw,11px);padding:2px 4px;margin:0}
 @media(max-width:350px){.st-list.st-grid{gap:6px}.st-grid .st{font-size:14px;padding:2px}.st-grid .st .txt{padding:1px 3px}.st-grid .st .tb b{width:19px;height:19px;font-size:11px}.st-grid .st .chip{padding:2px 3px}}
 /* Final mission: compact, individually revealed clue envelopes. */
-.final-mission{margin:24px 0 16px;scroll-margin-top:96px}
+.final-mission{margin:24px 0 16px;scroll-margin-top:96px;outline:none}
+.final-mission:focus,.final-mission:focus-visible{outline:none!important}
+.final-mission .env-card{background-image:var(--airmail);padding:6px;border:0;outline:none}
+.final-mission .env-card>.inner{background:#fffdf9;border:0;outline:none}
 .final-mission .final-heading{text-align:center;margin:0 0 12px}
 .final-mission .final-heading .eyebrow{margin:0 0 3px;color:#cc1032;font-weight:800;letter-spacing:1.6px}
 .final-mission .final-heading h2{font-size:25px;margin:0 0 3px;line-height:1.3}
