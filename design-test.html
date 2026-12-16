@@ -601,6 +601,8 @@ body .dl-bonus-body{background:#fffdf9}
 .bag-preview-text strong{font-size:15px;line-height:1.3;overflow-wrap:anywhere}
 .bag-preview-text .btn{min-height:32px;font-size:12px;line-height:1.3;padding:5px 4px;margin:2px 0 0;box-shadow:none}
 .bag-preview-close{position:absolute;right:4px;top:3px;width:29px;height:29px;border:0;background:none;color:#666;font-size:22px;line-height:1;cursor:pointer;padding:0}
+.dl-bag-heading{text-align:center}
+.dl-bag-heading .eyebrow,.dl-bag-heading .dl-map-title{text-align:center}
 </style>
 </head>
 <body>
@@ -822,10 +824,10 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
   function vMap() {
     var n = openedCount();
     var clues = finalMissionUnlocked()?finalCluesHTML():'';
-    return '<p class="eyebrow">DELIVERY BAG</p><h1 tabindex="-1" class="dl-map-title">나의 배달 가방</h1>' +
+    return '<div class="dl-bag-heading"><p class="eyebrow">DELIVERY BAG</p><h1 tabindex="-1" class="dl-map-title">나의 배달 가방</h1></div>' +
+      '<a class="btn" style="margin:14px 0 16px" href="design-map.html">배달시작!</a>' +
       progressHTML(n, hiddenCount()) +
       '<p class="muted" style="font-size:15px">그림 우체통 앞에서 번호를 눌러 단서를 입력하세요.</p>' +
-      '<a class="btn" style="margin:14px 0 16px" href="design-map.html">배달시작!</a>' +
       '<h2>'+(n===S.length?'모든 편지를 수집했어요!':'남은 배달 정거장 ('+(S.length-n)+'곳)')+'</h2>'+stationBoardHTML()+
       (finalMissionUnlocked()?'<section class="final-mission" id="garden-clues" tabindex="-1"><div class="env-card"><div class="inner"><div class="final-heading"><p class="eyebrow">FINAL MISSION</p><h2>마지막 미션</h2><span class="final-subtitle">정원을 찾아 주세요!</span></div>'+clues+'<p class="clue-intro">사진관 주인 <b>정원</b>을 닮은 우체통이 이 거리에 있어요.</p>'+
       '<a class="btn" href="#reply">정원 후보 확인하기</a></div></div></section>':'');
