@@ -549,8 +549,8 @@ body .dl-bonus-body{background:#fffdf9}
 .final-mission .env-card>.inner{background:#fffdf9;border:0;outline:none}
 .final-mission .final-heading{text-align:center;margin:0 0 12px}
 .final-mission .final-heading .eyebrow{margin:0 0 3px;color:#cc1032;font-weight:800;letter-spacing:1.6px}
-.final-mission .final-heading h2{font-size:25px;margin:0 0 3px;line-height:1.3}
-.final-mission .final-heading strong{font-size:18px}
+.final-mission .final-heading h2{font-size:30px;margin:0 0 3px;line-height:1.3}
+.final-mission .final-heading .final-subtitle{font-size:18px;font-weight:400}
 .final-mission .env-card{margin:0}
 .final-mission .env-card>.inner{padding:14px 10px}
 .final-mission .clue-intro{font-size:14px;text-align:center;margin:12px 0 0;word-break:keep-all}
@@ -826,7 +826,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       '<p class="muted" style="font-size:15px">그림 우체통 앞에서 번호를 눌러 단서를 입력하세요.</p>' +
       '<a class="btn" style="margin:14px 0 16px" href="design-map.html">배달시작!</a>' +
       '<h2>'+(n===S.length?'모든 편지를 수집했어요!':'남은 배달 정거장 ('+(S.length-n)+'곳)')+'</h2>'+stationBoardHTML()+
-      '<section class="final-mission" id="garden-clues" tabindex="-1"><div class="env-card"><div class="inner"><div class="final-heading"><p class="eyebrow">FINAL MISSION</p><h2>마지막 미션</h2><strong>정원을 찾아 주세요!</strong></div>'+clues+'<p class="clue-intro">사진관 주인 <b>정원</b>을 닮은 우체통이 이 거리에 있어요.</p>'+
+      '<section class="final-mission" id="garden-clues" tabindex="-1"><div class="env-card"><div class="inner"><div class="final-heading"><p class="eyebrow">FINAL MISSION</p><h2>마지막 미션</h2><span class="final-subtitle">정원을 찾아 주세요!</span></div>'+clues+'<p class="clue-intro">사진관 주인 <b>정원</b>을 닮은 우체통이 이 거리에 있어요.</p>'+
       '<a class="btn" href="#reply">정원 후보 확인하기</a></div></div></section>';
   }
 
