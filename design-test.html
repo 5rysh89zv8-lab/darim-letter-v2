@@ -572,6 +572,11 @@ body .dl-bonus-body{background:#fffdf9}
 .final-entry{margin-top:22px}
 .final-entry .final-unlocked{padding:12px;background:#fffdf9;border:1px solid #cc1032;border-radius:2px;margin:12px 0}
 @media(max-width:350px){.final-clues{gap:3px}.final-clue{height:114px;padding:4px 1px}.final-clue .clue-content{font-size:11px}.final-mission .env-card>.inner{padding:12px 7px}}
+.candidate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.candidate-grid .cand{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:5px;margin:0;min-width:0}
+.candidate-grid .ci{display:block;width:100%;flex:none;aspect-ratio:3/4;overflow:hidden;background:#f3e8d6}
+.candidate-grid .ci img{width:100%;height:100%;object-fit:contain;display:block;border-radius:2px}
+.candidate-grid h3{margin:0;text-align:center;font-size:16px;line-height:1.4;padding:2px 0 3px}
 </style>
 </head>
 <body>
@@ -903,7 +908,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
   function vReply() {
     var c = CONFIG.CANDIDATES.map(function (x) {
       var cp = (CONFIG.CANDIDATE_PHOTOS || {})[x.no];
-      return '<div class="card cand">' + (cp ? '<span class="ci"><img src="' + esc(cp) + '" alt="' + esc(x.name) + ' 우체통 사진" loading="lazy"><b>' + x.no + '</b></span>' : '<span class="n">' + x.no + '</span>') + '<div><h3>' + esc(x.name) + '</h3><span class="w">' + esc(x.where) + '</span><p style="margin:4px 0 0;font-size:16px">' + esc(x.desc) + '</p></div></div>';
+      return '<div class="card cand">' + (cp ? '<span class="ci"><img src="' + esc(cp) + '" alt="' + esc(x.name) + ' 우체통 사진" loading="lazy"></span>' : '') + '<h3>' + esc(x.name) + '</h3></div>';
     }).join('');
     var arrival = state.arrivedAt ?
       '<div class="card"><b>도착 확인 완료</b><p>마지막 단서를 확인하고 응모해 주세요.</p><a class="btn navy" href="#done">배달 완료 · 응모 화면 보기</a></div>' :
@@ -912,7 +917,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       '<input class="ans" id="code" type="text" enterkeyhint="done" placeholder="도착 코드" autocapitalize="off" spellcheck="false">'+
       '<div class="msg" id="msg" role="status"></div><button class="btn" type="submit">배달 완료하기</button></form>';
     return '<p class="eyebrow">FINAL MISSION · 마지막 미션</p><h1 tabindex="-1">정원은 누구일까요?</h1>'+
-      '<p style="margin-top:12px">사진관 주인 정원을 닮은 후보는 넷이에요. 배달 가방의 힌트를 맞춰 보세요.</p>'+c+
+      '<p style="margin-top:12px">사진관 주인 정원을 닮은 후보는 넷이에요. 배달 가방의 힌트를 맞춰 보세요.</p><div class="candidate-grid">'+c+'</div>'+
       '<section class="final-candidate-destination"><h2>이제 정원에게 편지를 전해주세요!</h2>'+
       '<div class="env-card"><div class="inner"><h3>마지막 배달지</h3><p><b>군산시민예술촌 1층</b></p>'+
       '<iframe class="final-dest-map" title="군산시민예술촌으로 가는 실시간 네이버 지도" src="design-map.html?embed=destination&amp;v=36" allow="geolocation" loading="lazy"></iframe>'+
