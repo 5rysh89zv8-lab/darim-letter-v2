@@ -543,7 +543,7 @@ body .dl-bonus-body{background:#fffdf9}
 .st-grid .st .chip{position:absolute;right:3px;top:3px;z-index:2;font-size:clamp(9px,2.4vw,11px);padding:2px 4px;margin:0}
 @media(max-width:350px){.st-list.st-grid{gap:6px}.st-grid .st{font-size:14px;padding:2px}.st-grid .st .txt{padding:1px 3px}.st-grid .st .tb b{width:19px;height:19px;font-size:11px}.st-grid .st .chip{padding:2px 3px}}
 /* Final mission: compact, individually revealed clue envelopes. */
-.final-mission{margin:24px 0 16px;scroll-margin-top:96px;outline:none}
+.final-mission{margin:32px 0 16px;scroll-margin-top:96px;outline:none}
 .final-mission:focus,.final-mission:focus-visible{outline:none!important}
 .final-mission .env-card{background-image:var(--airmail);padding:6px;border:0;outline:none}
 .final-mission .env-card>.inner{background:#fffdf9;border:0;outline:none}
@@ -553,7 +553,7 @@ body .dl-bonus-body{background:#fffdf9}
 .final-mission .final-heading strong{font-size:18px}
 .final-mission .env-card{margin:0}
 .final-mission .env-card>.inner{padding:14px 10px}
-.final-mission .clue-intro{font-size:14px;text-align:center;margin:0 0 12px;word-break:keep-all}
+.final-mission .clue-intro{font-size:14px;text-align:center;margin:12px 0 0;word-break:keep-all}
 .final-clues{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
 .final-clue{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;height:112px;padding:5px 2px;border:1px solid #cc1032;border-radius:3px;background:#f3e8d6;color:#202020;font:700 12px/1.35 var(--sans);cursor:pointer;text-align:center;overflow-wrap:anywhere}
 .final-clue svg{width:26px;height:20px;flex:none;color:#cc1032}
@@ -826,7 +826,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       '<p class="muted" style="font-size:15px">그림 우체통 앞에서 번호를 눌러 단서를 입력하세요.</p>' +
       '<a class="btn" style="margin:14px 0 16px" href="design-map.html">배달시작!</a>' +
       '<h2>'+(n===S.length?'모든 편지를 수집했어요!':'남은 배달 정거장 ('+(S.length-n)+'곳)')+'</h2>'+stationBoardHTML()+
-      '<section class="final-mission" id="garden-clues" tabindex="-1"><div class="env-card"><div class="inner"><div class="final-heading"><p class="eyebrow">FINAL MISSION</p><h2>마지막 미션</h2><strong>정원을 찾아 주세요!</strong></div><p class="clue-intro">사진관 주인 <b>정원</b>을 닮은 우체통이 이 거리에 있어요.</p>'+clues+
+      '<section class="final-mission" id="garden-clues" tabindex="-1"><div class="env-card"><div class="inner"><div class="final-heading"><p class="eyebrow">FINAL MISSION</p><h2>마지막 미션</h2><strong>정원을 찾아 주세요!</strong></div>'+clues+'<p class="clue-intro">사진관 주인 <b>정원</b>을 닮은 우체통이 이 거리에 있어요.</p>'+
       '<a class="btn" href="#reply">정원 후보 확인하기</a></div></div></section>';
   }
 
