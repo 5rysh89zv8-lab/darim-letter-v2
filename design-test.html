@@ -771,7 +771,7 @@ body .dl-bonus-body{background:#fffdf9}
   function mobileEntry() { return '<p class="v3-test-note">디자인 테스트에서는 실제 응모를 접수하지 않습니다.</p><button class="btn" type="button" disabled>모바일 응모 · 테스트 전용</button>'; 
     if (!CONFIG.FORM_URL) return '<button class="btn" type="button" disabled>모바일 응모 (준비 중)</button>';
     if (!state.arrivedAt) return '<p class="note">모바일 응모 버튼은 예술촌 1층에서 도착 코드를 넣으면 열려요.</p><a class="btn ghost" href="#arrive">도착 코드 입력</a>';
-    return '<a class="btn" id="formBtn" href="' + esc(formLink()) + '" target="_blank" rel="noopener">모바일로 응모하기</a>' +
+    return '<a class="btn navy" id="formBtn" href="' + esc(formLink()) + '" target="_blank" rel="noopener">모바일로 응모하기</a>' +
       '<p class="muted" style="font-size:14px;margin:8px 0 0">폼에서 도착 코드를 한 번 더 입력해요. 종이 응모와 합쳐 휴대폰 번호당 한 번만 인정돼요.</p>';
   }
 
@@ -959,7 +959,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       box = state.magnetAt
         ? '<div class="magnet"><p class="given">지급 완료</p><p class="muted" style="margin:0">' + fmt(state.magnetAt) + ' · 이 기기는 이미 받았어요</p></div>'
         : '<div class="magnet"><p style="font-size:16px">이 화면을 예술촌 직원에게 보여 주세요.</p>' +
-          '<button class="btn navy" id="staffBtn" type="button">선물받기</button><p class="muted" id="staffMsg" style="font-size:15px;margin:8px 0 0">직원이 직접 눌러 주세요.</p></div>';
+          '<button class="btn" id="staffBtn" type="button">직원확인</button><p class="muted" id="staffMsg" style="font-size:15px;margin:8px 0 0">직원이 직접 눌러 주세요.</p></div>';
     } else {
       box = '<div class="magnet"><h3>편지 ' + (need - n) + '통만 더!</h3><p style="margin:0;font-size:16px">기념 마그넷은 편지 ' + need + '통 이상 배달하면 받을 수 있어요. 거리로 돌아가 편지를 더 열어 오세요.</p></div>' +
         '<a class="btn ghost" href="#map">배달 가방 보기</a>';
