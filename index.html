@@ -513,6 +513,16 @@ body .dl-count .dl-r-status{border-color:#d5c5ae}
 .st .nm{font-weight:800;font-size:16px}.st .pl{font-size:14px}
 .chip{background:#f1e9dc;border-radius:3px;color:#202020}.chip.open{background:#cc1032;color:white}
 .card,.cand,.stats div,.magnet{background:#fffdf9;border-radius:2px;border-color:#202020}
+.delivery-result-card{margin:16px 0;padding:13px 12px;background:#fffdf9;border:1px solid #c8b99e;border-radius:3px}
+.delivery-result-card .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;align-items:stretch}
+.delivery-result-card .stats>div{min-width:0;border:0;border-radius:0;background:transparent;padding:5px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.delivery-result-card .stats>div+div{border-left:1px solid #dfd3bf}
+.delivery-result-card .stats b{line-height:1.4}
+.delivery-result-card .stats span{font-size:13px;line-height:1.4}
+.delivery-result-card .magnet{margin:12px 0 0;padding:12px 0 0;border:0;border-top:1px solid #dfd3bf;background:transparent;border-radius:0}
+.delivery-result-card .magnet>p:first-child{margin:0 0 9px}
+.delivery-result-card .magnet #staffBtn{min-height:44px}
+.delivery-result-card>.btn.ghost{margin-top:10px}
 details.mapbox{border-radius:2px;border:2px solid #202020}
 details.dl-completed summary{background:#cc1032;color:#fff}
 .env-card{border-radius:2px}.env-card>.inner{border-radius:0;background:#fffdf9}
@@ -936,15 +946,15 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
     if (n >= need) {
       box = state.magnetAt
         ? '<div class="magnet"><p class="given">지급 완료</p><p class="muted" style="margin:0">' + fmt(state.magnetAt) + ' · 이 기기는 이미 받았어요</p></div>'
-        : '<div class="magnet"><h3>기념 마그넷 받기</h3><p style="font-size:16px">이 화면을 예술촌 직원에게 보여 주세요.</p>' +
-          '<button class="btn navy" id="staffBtn" type="button">직원 확인</button><p class="muted" id="staffMsg" style="font-size:15px;margin:8px 0 0">직원이 직접 눌러 주세요.</p></div>';
+        : '<div class="magnet"><p style="font-size:16px">이 화면을 예술촌 직원에게 보여 주세요.</p>' +
+          '<button class="btn navy" id="staffBtn" type="button">선물받기</button><p class="muted" id="staffMsg" style="font-size:15px;margin:8px 0 0">직원이 직접 눌러 주세요.</p></div>';
     } else {
       box = '<div class="magnet"><h3>편지 ' + (need - n) + '통만 더!</h3><p style="margin:0;font-size:16px">기념 마그넷은 편지 ' + need + '통 이상 배달하면 받을 수 있어요. 거리로 돌아가 편지를 더 열어 오세요.</p></div>' +
         '<a class="btn ghost" href="#map">배달 가방 보기</a>';
     }
     return '<h1 tabindex="-1" class="sr">배달 완료</h1>' + stampSvg(fmt(state.arrivedAt)) + '<h2 class="dl-done-title">당신의 배달이 도착했습니다.</h2><p class="muted" style="text-align:center">당신이 모아 온 마음들이 마침내 도착했습니다.</p>' +
-      '<div class="stats"><div><b>' + n + '통</b><span>배달한 편지</span></div><div><b>' + hiddenCount() + '개</b><span>숨은 이야기</span></div><div><b style="font-size:16px;line-height:2.1">' + fmt(state.arrivedAt) + '</b><span>도착</span></div></div>' +
-      box + '<a class="btn navy" href="#reply" style="margin-top:12px">정원에게 답장 · 응모하기</a>';
+      '<section class="delivery-result-card" aria-label="배달 결과 및 선물 수령"><div class="stats"><div><b>' + n + '통</b><span>배달한 편지</span></div><div><b>' + hiddenCount() + '개</b><span>숨은 이야기</span></div><div><b style="font-size:16px;line-height:2.1">' + fmt(state.arrivedAt) + '</b><span>도착</span></div></div>' +
+      box + '</section><a class="btn navy" href="#reply" style="margin-top:12px">정원에게 답장 · 응모하기</a>';
   }
 
   function entryHTML() {
@@ -1490,7 +1500,7 @@ $app.addEventListener('click', function (e) {
 
   var oldDone = vDone;
   vDone = function () {
-    var html = oldDone().replace('기념 마그넷 받기','배달부님의 선물 받기').replace('기념 마그넷은 편지 ','배달부님의 선물은 편지 ');
+    var html = oldDone().replace('기념 마그넷은 편지 ','배달부님의 선물은 편지 ');
     if(state.arrivedAt) html=html.replace('<a class="btn navy" href="#reply" style="margin-top:12px">정원에게 답장 · 응모하기</a>',entryHTML());
     return html;
   };
