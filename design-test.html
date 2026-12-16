@@ -566,7 +566,7 @@ body .dl-bonus-body{background:#fffdf9}
 .final-clue[aria-expanded=true] .clue-label{color:#cc1032;font-size:11px}
 .final-clue.is-locked .clue-content{color:#756b5d;font-size:11px}
 .final-mission .btn{margin-top:12px}
-.final-candidate-destination{margin-top:24px}
+.final-candidate-destination{margin-top:0}
 .final-candidate-destination h2{text-align:center;margin:0 0 8px;font-size:22px;line-height:1.4}
 .final-candidate-destination .env-card>.inner{padding:14px 12px}
 .final-candidate-destination .final-dest-map{width:100%;height:clamp(270px,42dvh,360px);border:0;display:block;margin:10px 0;background:#f3e8d6}
@@ -576,7 +576,7 @@ body .dl-bonus-body{background:#fffdf9}
 .final-entry .final-unlocked{padding:12px;background:#fffdf9;border:1px solid #cc1032;border-radius:2px;margin:12px 0}
 @media(max-width:350px){.final-clues{gap:3px}.final-clue{height:114px;padding:4px 1px}.final-clue .clue-content{font-size:11px}.final-mission .env-card>.inner{padding:17px 7px}}
 .candidate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
-.candidate-grid .cand{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:5px;margin:0;min-width:0}
+.candidate-grid .cand{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:5px;margin:0;min-width:0;text-decoration:none;color:inherit;cursor:pointer}
 .candidate-grid .ci{display:block;width:100%;flex:none;aspect-ratio:3/4;overflow:hidden;background:#f3e8d6}
 .candidate-grid .ci img{width:100%;height:100%;object-fit:contain;display:block;border-radius:2px}
 .candidate-grid h3{margin:0;text-align:center;font-size:16px;line-height:1.4;padding:2px 0 3px}
@@ -912,22 +912,6 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       '<div class="nav-st"><a class="btn ghost" href="#bonus">특별 임무로 돌아가기</a></div></div>';
   }
 
-  function vArrive() {
-    if (state.arrivedAt) {
-      return '<p class="eyebrow">예술촌 도착</p><h1 tabindex="-1">이미 도착했어요</h1><p style="margin-top:12px">' + fmt(state.arrivedAt) + '에 도착 확인을 마쳤어요.</p>' +
-        '<a class="btn" href="#done">배달 완료 화면 보기</a>';
-    }
-    return '<p class="eyebrow">마지막 배달지</p><h1 tabindex="-1">군산시민예술촌 도착</h1>' +
-      '<p style="margin-top:12px">' + esc(CONFIG.HOURS) + '</p>' +
-      '<div class="note">도착 코드는 <b>예술촌 1층 4칸 우편함 옆 포스터</b>에 적혀 있어요. 거리나 온라인에는 없으니, 예술촌 안에 들어와서 확인해 주세요.</div>' +
-      '<form class="card" id="af" autocomplete="off" novalidate style="margin-top:16px">' +
-      '<label class="q" for="code">예술촌 1층 우편함 옆 포스터의 도착 코드를 입력하세요</label>' +
-      '<input class="ans" id="code" type="text" enterkeyhint="done" placeholder="도착 코드" autocapitalize="off" spellcheck="false">' +
-      '<div class="msg" id="msg" role="status"></div>' +
-      '<button class="btn" type="submit">도착 확인</button></form>' +
-      '<a class="btn ghost" href="#map">배달 가방</a>';
-  }
-
   function vDone() {
     if (!state.arrivedAt) {
       return '<p class="eyebrow">배달 완료</p><h1 tabindex="-1">아직 도착 전이에요</h1><p style="margin-top:12px">예술촌 1층에서 도착 코드를 먼저 입력해 주세요.</p><a class="btn" href="#arrive">도착 코드 입력</a>';
@@ -960,19 +944,22 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
   function vReply() {
     var c = CONFIG.CANDIDATES.map(function (x) {
       var cp = (CONFIG.CANDIDATE_PHOTOS || {})[x.no];
-      return '<div class="card cand">' + (cp ? '<span class="ci"><img src="' + esc(cp) + '" alt="' + esc(x.name) + ' 우체통 사진" loading="lazy"></span>' : '') + '<h3>' + esc(x.name) + '</h3></div>';
+      return '<a class="card cand" href="#arrive">' + (cp ? '<span class="ci"><img src="' + esc(cp) + '" alt="' + esc(x.name) + ' 우체통 사진" loading="lazy"></span>' : '') + '<h3>' + esc(x.name) + '</h3></a>';
     }).join('');
+    return '<p class="eyebrow">FINAL MISSION · 마지막 미션</p><h1 tabindex="-1">정원은 누구일까요?</h1>'+
+      '<p style="margin-top:12px">사진관 주인 정원을 닮은 후보는 넷이에요. 배달 가방의 힌트를 맞춰 보세요.</p><div class="candidate-grid">'+c+'</div>'+'<a class="btn ghost" href="#map">배달 가방</a>';
+  }
+
+  function vArrive() {
     var arrival = state.arrivedAt ?
       '<div class="card"><b>도착 확인 완료</b><p>마지막 단서를 확인하고 응모해 주세요.</p><a class="btn navy" href="#done">배달 완료 · 응모 화면 보기</a></div>' :
       '<form class="card" id="af" autocomplete="off" novalidate>'+
       '<label class="q" for="code">예술촌 1층 우편함 옆 포스터의 도착 코드를 입력하세요</label>'+
       '<input class="ans" id="code" type="text" enterkeyhint="done" placeholder="도착 코드" autocapitalize="off" spellcheck="false">'+
       '<div class="msg" id="msg" role="status"></div><button class="btn" type="submit">배달 완료하기</button></form>';
-    return '<p class="eyebrow">FINAL MISSION · 마지막 미션</p><h1 tabindex="-1">정원은 누구일까요?</h1>'+
-      '<p style="margin-top:12px">사진관 주인 정원을 닮은 후보는 넷이에요. 배달 가방의 힌트를 맞춰 보세요.</p><div class="candidate-grid">'+c+'</div>'+
-      '<section class="final-candidate-destination"><h2>이제 정원에게 편지를 전해주세요!</h2>'+
+    return '<section class="final-candidate-destination"><h2>이제 정원에게 편지를 전해주세요!</h2>'+
       '<div class="env-card"><div class="inner"><h3>마지막 배달지</h3><p><b>군산시민예술촌 1층</b></p>'+
-      '<iframe class="final-dest-map" title="군산시민예술촌으로 가는 실시간 네이버 지도" src="design-map.html?embed=destination&amp;v=36" allow="geolocation" loading="lazy"></iframe>'+
+      '<iframe class="final-dest-map" title="군산시민예술촌으로 가는 실시간 네이버 지도" src="design-map.html?embed=destination&amp;v=39" allow="geolocation" loading="lazy"></iframe>'+
       '<p class="final-hours">'+esc(CONFIG.HOURS)+'</p>'+
       (state.arrivedAt?'':'<p class="muted" style="font-size:13px">도착 코드는 거리나 온라인에는 없어요. 예술촌 안에서만 볼 수 있어요.</p>')+
       arrival+'</div></div></section><a class="btn ghost" href="#map">배달 가방</a>';
@@ -988,7 +975,6 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       h='map';
     }
     if (h === 'garden') h = 'map';
-    if (h === 'arrive') h = 'reply';
     var m = /^s([1-9])$/.exec(h);
     var hm = /^h([1-9])$/.exec(h);
     var html;
@@ -1051,7 +1037,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       });
       return;
     }
-    if (h === 'reply') {
+    if (h === 'arrive') {
       var af = document.getElementById('af'); if (!af) return;
       af.addEventListener('submit', function (e) {
         e.preventDefault();
