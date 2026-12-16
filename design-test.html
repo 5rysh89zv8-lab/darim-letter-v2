@@ -1140,12 +1140,13 @@ $app.addEventListener('click', function (e) {
   var giftGoal = CONFIG.MIN_LETTERS_FOR_MAGNET;
   delete CONFIG.HIDDEN[2]; delete CONFIG.HIDDEN_PHOTOS[2]; var hiddenGoal = CONFIG.HIDDEN.filter(Boolean).length;
   var lastN = openedCount(), lastH = hiddenCount();
-  var giftPending = false, hiddenPending = false;
+  var giftPending = false, hiddenPending = false, allPending = false;
   var oldSave = save;
 
   save = function () {
     var n = openedCount(), h = hiddenCount();
     if (lastN < giftGoal && n >= giftGoal && !state.magnetAt) giftPending = true;
+    if (lastN < S.length && n >= S.length) allPending = true;
     if (lastH < hiddenGoal && h >= hiddenGoal) hiddenPending = true;
     lastN = n; lastH = h;
     return oldSave.apply(this, arguments);
@@ -1214,6 +1215,21 @@ $app.addEventListener('click', function (e) {
 }
     .dl-r-toast {position:fixed;z-index:9999;top:calc(12px + env(safe-area-inset-top,0px));left:12px;right:12px;max-width:460px;margin:0 auto;padding:16px 18px;background:#fffdf7;border:1px solid #d5c6aa;border-left:4px solid #c8102e;border-radius:12px;text-align:center;box-shadow:0 6px 24px #1f2a4433;animation:dlRGlow 1.4s ease;isolation:isolate}
     .dl-r-toast.secret {border-left-color:#b08c43}
+    .dl-destination-dialog{width:min(460px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:16px;border:2px solid #202020;border-radius:5px;background:#fffdf7;color:#202020;box-shadow:4px 4px #20202040;overflow:auto;overscroll-behavior:contain}
+    .dl-destination-dialog::backdrop{background:rgba(31,42,68,.64)}
+    .dl-destination-dialog .dl-dest-top{position:relative;text-align:center;padding:0 20px 8px}
+    .dl-destination-dialog .dl-r-toast-icon{font-size:30px;margin:0}
+    .dl-destination-dialog h2{font-size:20px;line-height:1.35;margin:4px 0 6px;color:#c8102e;word-break:keep-all}
+    .dl-destination-dialog p{font-size:14px;line-height:1.5;margin:5px 0;word-break:keep-all}
+    .dl-destination-dialog .dl-dest-count{font-size:12px;font-weight:800;color:#765821}
+    .dl-destination-dialog .dl-dest-heading{font-size:15px;font-weight:800;border-top:1px solid #ded3c1;padding-top:9px;margin:0 0 6px}
+    .dl-destination-dialog .dl-dest-frame{display:block;width:100%;height:clamp(230px,36dvh,320px);border:0;background:#f3e8d6}
+    .dl-destination-dialog .dl-dest-hours{font-size:11px;color:#756b5d;margin:3px 0 9px}
+    .dl-destination-dialog .btn{margin:6px 0 0;min-height:42px;padding:8px 6px;font-size:14px}
+    .dl-destination-dialog .dl-r-close{z-index:2;top:2px;right:2px}
+    .dl-destination-dialog .dl-dest-location{font-size:16px;font-weight:800;color:#1f2a44}
+    @media(max-width:350px){.dl-destination-dialog{padding:10px}.dl-destination-dialog h2{font-size:18px}}
+    html:has(.dl-destination-dialog[open]){overflow:hidden}
     .dl-r-toast strong {display:block;color:#c8102e;font-size:16px;line-height:1.5}
     .dl-r-toast.secret strong {color:#98732c}
     .dl-r-toast p {font-size:13px;line-height:1.6;color:#1f2a44;margin:7px 0 0}
@@ -1239,8 +1255,43 @@ $app.addEventListener('click', function (e) {
     return out;
   }
 
+  function showDestination(level, preview) {
+    if (!preview && !(level===9 ? allPending : giftPending)) return;
+    var hash=location.hash;
+    setTimeout(function(){
+      if(location.hash!==hash || (!preview && !(level===9 ? allPending : giftPending))) return;
+      if($app.querySelector('.dl-destination-dialog')) return;
+      var all=level===9;
+      var box=document.createElement('dialog');
+      box.className='dl-destination-dialog';
+      box.setAttribute('aria-labelledby','dl-dest-title');
+      box.innerHTML='<button type="button" class="dl-r-close" aria-label="닫기">×</button>'+
+        '<div class="dl-dest-top"><div class="dl-r-toast-icon" aria-hidden="true">'+(all?'💌':'🎁')+'</div>'+
+        '<div class="dl-dest-count">편지 수집 '+level+'/9 달성</div>'+
+        '<h2 id="dl-dest-title">'+(all?'모든 편지를 모았어요!':'배달부님의 선물이 준비됐어요!')+'</h2>'+
+        '<p>'+(all?'배달부님, 이제 마지막 배달만 남았어요.':'편지 3통 수집 완료! 예술촌에서 선물을 받아 가세요.')+'</p>'+particles(false)+'</div>'+
+        '<h3 class="dl-dest-heading">📍 마지막 배달지 가는 길</h3>'+
+        '<iframe class="dl-dest-frame" title="군산시민예술촌으로 가는 실시간 네이버 지도" src="design-map.html?embed=destination&amp;v=33" allow="geolocation"></iframe>'+
+        '<p>빨간색 추천 경로를 따라 보라색 편지 아이콘이 있는 곳으로 이동해 주세요.</p>'+
+        '<p class="dl-dest-location">군산시민예술촌 1층</p>'+
+        '<p>도착하면 <b>도착 코드</b>를 찾아 입력하세요.</p>'+
+        '<p class="dl-dest-hours">'+esc(CONFIG.HOURS)+'</p>'+
+        '<a class="btn" href="design-map.html?destination=1&amp;v=33">배달도착지 가는 길 보기</a>'+
+        '<button type="button" class="btn ghost dl-dest-continue">'+(all?'배달 가방 확인하기':'이어서 편지 배달하기')+'</button>';
+      $app.appendChild(box);
+      var before=document.activeElement;
+      function close(){if(box.open)box.close();else box.remove();}
+      box.addEventListener('close',function(){box.remove();if(before&&before.isConnected)try{before.focus({preventScroll:true})}catch(e){}});
+      box.querySelector('.dl-r-close').addEventListener('click',close);
+      box.querySelector('.dl-dest-continue').addEventListener('click',function(){close();if(all&&location.hash!=='#map')location.hash='#map';});
+      box.addEventListener('click',function(e){if(e.target===box){var r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();}});
+      if(typeof box.showModal==='function')box.showModal();else{box.setAttribute('open','');box.style.position='fixed';box.style.inset='0';box.style.zIndex='9999';}
+      if(!preview){if(all){allPending=false;giftPending=false;}else giftPending=false;}
+    },0);
+  }
   function showReward(hidden) {
-    if (hidden ? !hiddenPending : !giftPending) return;
+    if(!hidden){if(allPending)showDestination(9,false);else if(giftPending)showDestination(3,false);return;}
+    if (!hiddenPending) return;
     var hash = location.hash;
     setTimeout(function () {
       if (location.hash !== hash || (hidden ? !hiddenPending : !giftPending)) return;
@@ -1263,7 +1314,7 @@ $app.addEventListener('click', function (e) {
   var oldLetter = letterHTML, oldStory = storyHTML;
   letterHTML = function () {
     var html = oldLetter.apply(this, arguments);
-    if (giftPending) showReward(false);
+    if (giftPending || allPending) showReward(false);
     return html;
   };
   storyHTML = function () {
@@ -1365,7 +1416,7 @@ $app.addEventListener('click', function (e) {
         bonus.open = fromHidden || bonusOpen;
         if (fromHidden) { bonusOpen = true; bonus.scrollIntoView({block:'start'}); }
       }
-      if (giftPending) showReward(false);
+      if (giftPending || allPending) showReward(false);
       else if (hiddenPending) showReward(true);
       if (location.hash === '#garden') {
         var target = document.getElementById('garden-clues');
@@ -1373,6 +1424,13 @@ $app.addEventListener('click', function (e) {
       }
     }
   };
+  var popupPreview=params.get('popup');
+  if(popupPreview==='3'||popupPreview==='9'){
+    params.delete('popup');
+    var previewQuery=params.toString();
+    history.replaceState(null,'',location.pathname+(previewQuery?'?'+previewQuery:'')+location.hash);
+    setTimeout(function(){showDestination(Number(popupPreview),true);},100);
+  }
 })();
 // ===== 다림의 편지 V2 통합 업데이트 끝 =====
 
