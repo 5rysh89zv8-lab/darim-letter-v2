@@ -565,6 +565,17 @@ body .dl-bonus-body{background:#fffdf9}
 .final-clue[aria-expanded=true] .clue-content{display:block}
 .final-clue[aria-expanded=true] .clue-label{color:#cc1032;font-size:11px}
 .final-clue.is-locked .clue-content{color:#756b5d;font-size:11px}
+.final-clue[aria-expanded=false]{animation:finalClueGlow 3s ease-in-out infinite}
+.final-clue[aria-expanded=false] svg,.final-clue[aria-expanded=false] .clue-touch{animation:finalClueTwinkle 3s ease-in-out infinite}
+.final-clue:nth-child(2){animation-delay:.35s}
+.final-clue:nth-child(3){animation-delay:.7s}
+.final-clue:nth-child(4){animation-delay:1.05s}
+.final-clue:nth-child(2) svg,.final-clue:nth-child(2) .clue-touch{animation-delay:.35s}
+.final-clue:nth-child(3) svg,.final-clue:nth-child(3) .clue-touch{animation-delay:.7s}
+.final-clue:nth-child(4) svg,.final-clue:nth-child(4) .clue-touch{animation-delay:1.05s}
+@keyframes finalClueGlow{0%,100%{background:#f3e8d6;box-shadow:0 0 0 rgba(204,16,50,0)}50%{background:#fff3df;box-shadow:0 0 9px rgba(204,16,50,.16),inset 0 0 12px rgba(255,255,255,.65)}}
+@keyframes finalClueTwinkle{0%,100%{filter:drop-shadow(0 0 0 rgba(204,16,50,0))}50%{filter:drop-shadow(0 0 3px rgba(204,16,50,.28))}}
+@media(prefers-reduced-motion:reduce){.final-clue[aria-expanded=false],.final-clue[aria-expanded=false] svg,.final-clue[aria-expanded=false] .clue-touch{animation:none}}
 .final-mission .btn{margin-top:12px}
 .final-candidate-destination{margin-top:0}
 .final-candidate-destination h2{text-align:center;margin:0 0 8px;font-size:22px;line-height:1.4}
@@ -1393,7 +1404,7 @@ $app.addEventListener('click', function (e) {
         '<iframe class="dl-dest-frame" title="군산시민예술촌으로 가는 실시간 네이버 지도" src="design-map.html?embed=destination&amp;v=33" allow="geolocation"></iframe>'+
 
 
-        (level===3?'<button type="button" class="btn letter-continue-btn dl-dest-continue"><span>가방에 담고 이어서 배달</span><span class="letter-continue-note"><strong>편지</strong>를 많이 모을수록 더 큰 <strong>선물</strong>이 기다려요!</span></button><button type="button" class="btn ghost dl-dest-final">마지막 미션 후 선물받기</button>':'<button type="button" class="btn '+(all?'dl-dest-all':'ghost')+' dl-dest-continue">'+(manual?'마지막 미션으로 가기':'선물 받으러 가기!')+'</button>');
+        (level===3?'<button type="button" class="btn letter-continue-btn dl-dest-continue"><span>가방에 담고 이어서 배달</span><span class="letter-continue-note"><strong>편지</strong>를 많이 모을수록 더 큰 <strong>선물</strong>이 기다려요!</span></button><button type="button" class="btn ghost dl-dest-final">마지막 미션 후 선물받기</button>':'<button type="button" class="btn '+(all?'dl-dest-all':'ghost')+' dl-dest-continue">'+(manual?'마지막 미션으로 가기':'마지막 미션 후 선물받기!')+'</button>');
       $app.appendChild(box);
       var before=document.activeElement;
       function close(){if(box.open)box.close();else box.remove();}
