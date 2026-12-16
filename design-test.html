@@ -1272,10 +1272,7 @@ $app.addEventListener('click', function (e) {
         '<p>'+(all?'배달부님, 이제 마지막 배달만 남았어요.':'편지 3통 수집 완료! 예술촌에서 선물을 받아 가세요.')+'</p>'+particles(false)+'</div>'+
         '<h3 class="dl-dest-heading">📍 마지막 배달지 가는 길</h3>'+
         '<iframe class="dl-dest-frame" title="군산시민예술촌으로 가는 실시간 네이버 지도" src="design-map.html?embed=destination&amp;v=33" allow="geolocation"></iframe>'+
-        '<p>빨간색 추천 경로를 따라 보라색 편지 아이콘이 있는 곳으로 이동해 주세요.</p>'+
-        '<p class="dl-dest-location">군산시민예술촌 1층</p>'+
-        '<p>도착하면 <b>도착 코드</b>를 찾아 입력하세요.</p>'+
-        '<p class="dl-dest-hours">'+esc(CONFIG.HOURS)+'</p>'+
+
         '<a class="btn" href="design-map.html?destination=1&amp;v=33">배달도착지 가는 길 보기</a>'+
         '<button type="button" class="btn ghost dl-dest-continue">'+(all?'배달 가방 확인하기':'이어서 편지 배달하기')+'</button>';
       $app.appendChild(box);
