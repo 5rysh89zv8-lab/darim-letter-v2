@@ -1278,7 +1278,9 @@ $app.addEventListener('click', function (e) {
     .dl-r-card.dl-r-hidden strong {color:#98732c}
     .dl-r-hidden[href="#bonus"]{cursor:pointer;text-decoration:none;display:block;color:inherit}
     .dl-r-hidden[href="#bonus"]:focus-visible{outline:2px solid #98732c;outline-offset:3px}
-    .dl-r-hidden .bonus-link-hint{color:#98732c;font-size:11px;font-weight:700;margin-top:4px}
+    .dl-r-hidden .dl-r-heading{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0}
+    .dl-r-hidden .dl-r-heading>span:first-child{font-size:12px;white-space:nowrap}
+    .dl-r-hidden .bonus-link-hint{color:#98732c;font-size:clamp(9px,2.65vw,11px);font-weight:700;margin:0;text-align:right;line-height:1.3;word-break:keep-all}
     .bonus-page .dl-bonus-label{font-size:12px;margin:0 0 5px}
     .bonus-page h1{margin:0 0 4px}
     .bonus-page-title{margin:0;color:#98732c;font-size:20px}
@@ -1480,9 +1482,9 @@ $app.addEventListener('click', function (e) {
       var status = hidden ? (done?'숨은 선물 발견!':'숨은 선물까지 '+(goal-value)+'개') :
         (state.magnetAt?'선물 수령 완료':done?'선물 수령 가능!':'선물까지 '+(goal-value)+'통');
       return (hidden?'<a href="#bonus"':'<div')+' class="dl-count dl-r-card'+(hidden?' hidden dl-r-hidden':'')+(done?' earned':'')+(!hidden&&pendingBag&&!reduce?' dl-bagflash':'')+'">'+
-        '<span>'+label+'</span><strong>'+value+' / '+total+'<i class="dl-r-icon" aria-hidden="true">'+(hidden?'✦':'🎁')+'</i></strong>'+
+        (hidden?'<div class="dl-r-heading"><span>'+label+'</span><span class="bonus-link-hint">특별 임무 바로가기 →</span></div>':'<span>'+label+'</span>')+'<strong>'+value+' / '+total+'<i class="dl-r-icon" aria-hidden="true">'+(hidden?'✦':'🎁')+'</i></strong>'+
         '<div class="dl-meter" role="progressbar" aria-label="'+label+'" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+value+'"><i style="width:'+(100*value/total)+'%"></i></div>'+
-        '<span class="dl-r-status">'+status+'</span>'+(hidden?'<span class="bonus-link-hint">특별 임무 바로가기 →</span></a>':'</div>');
+        '<span class="dl-r-status">'+status+'</span>'+(hidden?'</a>':'</div>');
     }
     return '<div class="dl-progress">'+card('수집한 편지',n,S.length,false)+card('숨은 이야기',h,hiddenGoal,true)+'</div>';
   };
