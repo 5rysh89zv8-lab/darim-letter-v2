@@ -604,7 +604,7 @@ body .dl-bonus-body{background:#fffdf9}
 .bag-preview-text .btn{min-height:32px;font-size:12px;line-height:1.3;padding:5px 4px;margin:2px 0 0;box-shadow:none}
 .bag-preview-close{position:absolute;right:4px;top:3px;width:29px;height:29px;border:0;background:none;color:#666;font-size:22px;line-height:1;cursor:pointer;padding:0}
 .dl-bag-heading{text-align:center}
-.btn.dl-bag-start{font-size:20px;width:calc(100% + 8px);margin:14px -4px 16px}
+.btn.dl-bag-start{font-size:20px;width:calc(100% + 8px);margin:14px -4px 16px;min-height:56px}
 .dl-bag-heading .eyebrow,.dl-bag-heading .dl-map-title{text-align:center}
 </style>
 </head>
@@ -1271,7 +1271,7 @@ $app.addEventListener('click', function (e) {
 
   var style = document.createElement('style');
   style.textContent = `
-    .dl-r-card {position:relative;isolation:isolate}
+    .dl-r-card {position:relative;isolation:isolate;border-radius:8px}
     .dl-r-card.earned {border-color:#c8102e}
     .dl-r-card.dl-r-hidden {background:#fffcf3}
     .dl-r-card.dl-r-hidden.earned {border-color:#b08c43}
