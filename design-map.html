@@ -75,8 +75,8 @@ function renderSelected(i){
  const place=document.createElement('p');place.textContent=s.place;
  detail.append(st,name,place);row.append(pics,detail);
  const a=document.createElement('a');a.className='btn primary';a.href='design-test.html#s'+s.id;a.textContent=done?'편지 다시 읽기 →':'단서 확인 및 정답 입력 →';a.addEventListener('click',remember);
- const note=document.createElement('p');note.className='detail-note';note.textContent='대략적인 위치입니다. 거리 양쪽을 살펴보세요.';
- detail.append(a,note);box.append(close,row);box.hidden=false;
+
+ detail.append(a);box.append(close,row);box.hidden=false;
 }
 function focusStation(i){if(!map||failed)return;mode='common';syncMode();lines.photo.setMap(null);lines.bread.setMap(null);map.setZoom(Math.max(19,map.getZoom()));map.setCenter(point(CFG.stops[i]));updateMarkers()}
 function selectStation(i,focus){if(!STATIONS[i])return;selected=i;renderPicker();renderSelected(i);if(focus)focusStation(i);else updateMarkers();remember()}
