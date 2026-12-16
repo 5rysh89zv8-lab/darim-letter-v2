@@ -542,6 +542,34 @@ body .dl-bonus-body{background:#fffdf9}
 .st-grid .st .pl{display:none}
 .st-grid .st .chip{position:absolute;right:3px;top:3px;z-index:2;font-size:clamp(9px,2.4vw,11px);padding:2px 4px;margin:0}
 @media(max-width:350px){.st-list.st-grid{gap:6px}.st-grid .st{font-size:14px;padding:2px}.st-grid .st .txt{padding:1px 3px}.st-grid .st .tb b{width:19px;height:19px;font-size:11px}.st-grid .st .chip{padding:2px 3px}}
+/* Final mission: compact, individually revealed clue envelopes. */
+.final-mission{margin:24px 0 16px;scroll-margin-top:96px}
+.final-mission .final-heading{text-align:center;margin:0 0 12px}
+.final-mission .final-heading .eyebrow{margin:0 0 3px;color:#cc1032;font-weight:800;letter-spacing:1.6px}
+.final-mission .final-heading h2{font-size:25px;margin:0 0 3px;line-height:1.3}
+.final-mission .final-heading strong{font-size:18px}
+.final-mission .env-card{margin:0}
+.final-mission .env-card>.inner{padding:14px 10px}
+.final-mission .clue-intro{font-size:14px;text-align:center;margin:0 0 12px;word-break:keep-all}
+.final-clues{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.final-clue{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;height:112px;padding:5px 2px;border:1px solid #cc1032;border-radius:3px;background:#f3e8d6;color:#202020;font:700 12px/1.35 var(--sans);cursor:pointer;text-align:center;overflow-wrap:anywhere}
+.final-clue svg{width:26px;height:20px;flex:none;color:#cc1032}
+.final-clue .clue-content{display:none;font-weight:600;font-size:12px;line-height:1.4}
+.final-clue[aria-expanded=true]{background:#fff7e8}
+.final-clue[aria-expanded=true] svg{display:none}
+.final-clue[aria-expanded=true] .clue-content{display:block}
+.final-clue[aria-expanded=true] .clue-label{color:#cc1032;font-size:11px}
+.final-clue.is-locked .clue-content{color:#756b5d;font-size:11px}
+.final-mission .btn{margin-top:12px}
+.final-candidate-destination{margin-top:24px}
+.final-candidate-destination h2{text-align:center;margin:0 0 8px;font-size:22px;line-height:1.4}
+.final-candidate-destination .env-card>.inner{padding:14px 12px}
+.final-candidate-destination .final-dest-map{width:100%;height:clamp(270px,42dvh,360px);border:0;display:block;margin:10px 0;background:#f3e8d6}
+.final-candidate-destination .card{margin:12px 0 0}
+.final-candidate-destination .final-hours{font-size:12px;color:var(--muted);margin:4px 0}
+.final-entry{margin-top:22px}
+.final-entry .final-unlocked{padding:12px;background:#fffdf9;border:1px solid #cc1032;border-radius:2px;margin:12px 0}
+@media(max-width:350px){.final-clues{gap:3px}.final-clue{height:114px;padding:4px 1px}.final-clue .clue-content{font-size:11px}.final-mission .env-card>.inner{padding:12px 7px}}
 </style>
 </head>
 <body>
@@ -581,7 +609,7 @@ body .dl-bonus-body{background:#fffdf9}
     var t = Date.now();
     var ids = DEMO === '2' ? [1] : DEMO === '9' ? S.map(function (s) { return s.id; }) : [1, 2, 5, 8];
     ids.forEach(function (i, n) { state.opened['s' + i] = t - (ids.length - n) * 600000; });
-    state.arrivedAt = t;
+    state.arrivedAt = params.get('stage') === 'before' ? null : t;
   } else {
     try {
       var raw = localStorage.getItem(KEY);
@@ -720,6 +748,15 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       '<footer class="f">이 페이지는 이름·연락처 등 개인정보를 저장하거나 보내지 않아요.<br>진행 상황은 이 휴대폰 브라우저에만 남아요.</footer>';
   }
 
+  var revealedClues = {};
+  function finalCluesHTML(){
+    return '<div class="final-clues">'+CONFIG.CLUES.map(function(c,i){
+      var lock=c.afterArrival&&!state.arrivedAt, open=!!revealedClues[i];
+      return '<button type="button" class="final-clue'+(lock?' is-locked':'')+'" data-clue="'+i+'" aria-expanded="'+open+'">'+
+        '<svg viewBox="0 0 28 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="1.5" width="25" height="19" rx="2"/><path d="M2 3L14 12 26 3"/></svg>'+
+        '<span class="clue-label">단서 '+(i+1)+'</span><span class="clue-content">'+(lock?'도착 코드 입력 후 공개':esc(c.text))+'</span></button>';
+    }).join('')+'</div>';
+  }
   function vMap() {
     var n = openedCount(), dots = '';
     S.forEach(function (s) { dots += '<span class="' + (state.opened['s' + s.id] ? 'on' : '') + '"></span>'; });
@@ -729,10 +766,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
         (((CONFIG.PHOTOS || {})['s' + s.id] || [])[0] ? '<span class="tb"><img src="' + esc(CONFIG.PHOTOS['s' + s.id][0]) + '" alt="" loading="lazy"><b>' + s.id + '</b></span>' : '<span class="num">' + s.id + '</span>') + '<span class="txt"><span class="nm">' + esc(s.name) + '</span><span class="pl">' + esc(s.place) + '</span></span>' +
         '<span class="chip ' + (o ? 'open' : '') + '">' + (o ? '수집 완료' : '배달 전') + '</span></a></li>';
     }; var list = S.filter(function(s){return !state.opened['s'+s.id];}).map(renderStation).join(''); var completedList = S.filter(function(s){return !!state.opened['s'+s.id];}).map(renderStation).join('');
-    var clues = CONFIG.CLUES.map(function (c) {
-      var lock = c.afterArrival && !state.arrivedAt;
-      return '<li class="' + (lock ? 'locked' : '') + '"><span class="k">' + c.no + '</span><span>' + (lock ? '예술촌 1층에서 도착 코드를 넣으면 열려요' : esc(c.text)) + '</span></li>';
-    }).join('');
+    var clues = finalCluesHTML();
     var hid = CONFIG.HIDDEN.map(function(h,i){return i;}).filter(function(i){return CONFIG.HIDDEN[i];}).sort(function(a,b){return Number(!!state.hidden['h'+(a+1)])-Number(!!state.hidden['h'+(b+1)])||a-b;}).map(function(i){var h=CONFIG.HIDDEN[i];
       var src = hidPhotos(i)[0], found = !!state.hidden['h' + (i + 1)];
       return '<li><a class="hl" href="#h' + (i + 1) + '">' + (src ? '<img src="' + esc(src) + '" alt="' + esc(h.name) + ' 우체통 사진" loading="lazy">' : '<span class="noimg">사진 없음</span>') +
@@ -743,16 +777,12 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       '<p class="muted" style="font-size:15px">그림 우체통 앞에서 번호를 눌러 단서를 입력하세요.</p>' +
       '<a class="btn ghost" style="margin:14px 0 16px" href="design-map.html">실시간 배달 지도 보기</a>' +
       '<h2>남은 배달 정거장 ('+(S.length-n)+'곳)</h2>'+(list?'<ul class="st-list st-grid">'+list+'</ul>':'')+(n?'<details class="mapbox dl-completed"><summary>'+(n===S.length?'모든 편지를 수집했어요!':'수집 완료한 편지 ('+n+'통)')+'</summary><div style="padding:12px;"><ul class="st-list">'+completedList+'</ul></div></details>':'')+
-      '<h2 id="garden-clues" tabindex="-1" style="scroll-margin-top:96px">정원을 찾아 주세요</h2>' +
-      '<div class="env-card"><div class="inner"><p style="margin-bottom:4px">사진관 주인 <b>정원</b>을 닮은 우체통이 이 거리에 있어요.</p><ul class="clues">' + clues + '</ul>' +
-      '<a class="btn ghost" href="#reply" style="margin-top:14px">정원에게 배달하기</a></div></div>' +
       '<h2>숨은 우체통 ' + CONFIG.HIDDEN.length + '개</h2>' +
       '<p class="muted" style="font-size:16px">길에서 찾았다면 눌러서 단서를 넣어 보세요. 숨은 이야기가 열려요. (' + hiddenCount() + '/' + CONFIG.HIDDEN.length + ')</p>' +
       '<div class="card"><ul class="hid grid">' + hid + '</ul></div>' +
-      '<h2>마지막 배달지</h2>' +
-      '<div class="env-card"><div class="inner"><p style="margin:0"><b>군산시민예술촌 1층</b>에 도착하면, <b>도착 코드</b>를 찾아 입력하세요.</p>' +
-      '<p class="muted" style="margin:8px 0 0;font-size:15px">도착 코드는 거리나 온라인에는 없어요. 예술촌 안에서만 볼 수 있어요. (' + esc(CONFIG.HOURS) + ')</p></div></div>' +
-      '<a class="btn navy" href="#arrive" style="margin-top:12px">예술촌 도착 · 코드 입력</a>';
+      '<section class="final-mission" id="garden-clues" tabindex="-1"><div class="final-heading"><p class="eyebrow">FINAL MISSION</p><h2>마지막 미션</h2><strong>정원을 찾아 주세요!</strong></div>'+
+      '<div class="env-card"><div class="inner"><p class="clue-intro">사진관 주인 <b>정원</b>을 닮은 우체통이 이 거리에 있어요.</p>'+clues+
+      '<a class="btn" href="#reply">정원 후보 확인하기</a></div></div></section>';
   }
 
   function letterHTML(s, animate) {
@@ -768,7 +798,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       '<p class="ask">이 편지를 예술촌까지 가져다주실래요?</p>' +
       (s.note ? '<p class="note">' + esc(s.note) + '</p>' : '') +
       '<div class="stack" style="margin-top:16px"><a class="btn" href="design-map.html?station=' + s.id + '">가방에 담고 이어서 배달</a>' +
-      '<a class="btn ghost" href="#garden">배달도착지 가기</a>' +
+      '<button class="btn ghost" type="button" data-destination>배달도착지 가기</button>' +
       '</div></div>';
   }
   function nextStation(id) {
@@ -854,18 +884,35 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       box + '<a class="btn navy" href="#reply" style="margin-top:12px">정원에게 답장 · 응모하기</a>';
   }
 
+  function entryHTML() {
+    var form = '<h2>응모는 두 가지 중 편한 방법으로</h2>' +
+      '<div class="card"><h3>종이로 응모</h3><p style="margin:6px 0 0;font-size:16px">예술촌 1층 편지지에 답장을 쓰고, 아래 응모권에 휴대폰 번호와 동의를 적어 <b>정원이라고 생각하는 칸</b>에 넣으면 끝이에요.</p></div>' +
+      '<div class="card"><h3>모바일로 응모</h3><p style="margin:6px 0 10px;font-size:16px">예술촌 안 포스터의 도착 코드를 보고 폰으로 응모해요.</p>' + mobileEntry() + '</div>';
+    return '<section class="final-entry"><h2>정원에게 답장 · 응모하기</h2>'+
+      '<div class="final-unlocked"><b>단서 4</b><p style="margin:4px 0 0">'+esc(CONFIG.CLUES[3].text)+'</p></div>'+
+      '<div class="env-card"><div class="inner"><p style="margin:0">정답은 <b>1월 19일</b>에 공개하고, 정답을 맞힌 분 중 추첨해 기프티콘을 보내 드려요.</p><p class="muted" style="margin:8px 0 0;font-size:15px">숨은 이야기를 3개 이상 찾으면 추첨 기회가 한 번 더 생겨요.</p></div></div>'+
+      form+'<a class="btn ghost" href="#reply" style="margin-top:10px">정원 후보 다시 확인하기</a>'+
+      '<a class="btn ghost" href="#map" style="margin-top:10px">배달 가방</a></section>';
+  }
   function vReply() {
     var c = CONFIG.CANDIDATES.map(function (x) {
       var cp = (CONFIG.CANDIDATE_PHOTOS || {})[x.no];
       return '<div class="card cand">' + (cp ? '<span class="ci"><img src="' + esc(cp) + '" alt="' + esc(x.name) + ' 우체통 사진" loading="lazy"><b>' + x.no + '</b></span>' : '<span class="n">' + x.no + '</span>') + '<div><h3>' + esc(x.name) + '</h3><span class="w">' + esc(x.where) + '</span><p style="margin:4px 0 0;font-size:16px">' + esc(x.desc) + '</p></div></div>';
     }).join('');
-    var form = '<h2>응모는 두 가지 중 편한 방법으로</h2>' +
-      '<div class="card"><h3>종이로 응모</h3><p style="margin:6px 0 0;font-size:16px">예술촌 1층 편지지에 답장을 쓰고, 아래 응모권에 휴대폰 번호와 동의를 적어 <b>정원이라고 생각하는 칸</b>에 넣으면 끝이에요.</p></div>' +
-      '<div class="card"><h3>모바일로 응모</h3><p style="margin:6px 0 10px;font-size:16px">예술촌 안 포스터의 도착 코드를 보고 폰으로 응모해요.</p>' + mobileEntry() + '</div>';
-    return '<p class="eyebrow">정원에게 답장</p><h1 tabindex="-1">정원은 누구일까요?</h1>' +
-      '<p style="margin-top:12px">사진관 주인 정원을 닮은 후보는 넷이에요. 배달 가방의 힌트를 맞춰 보세요.</p>' + c +
-      '<div class="env-card"><div class="inner"><p style="margin:0">정답은 <b>1월 19일</b>에 공개하고, 정답을 맞힌 분 중 추첨해 기프티콘을 보내 드려요.</p><p class="muted" style="margin:8px 0 0;font-size:15px">숨은 이야기를 3개 이상 찾으면 추첨 기회가 한 번 더 생겨요.</p></div></div>' +
-      form + '<a class="btn ghost" href="#map" style="margin-top:10px">배달 가방</a>';
+    var arrival = state.arrivedAt ?
+      '<div class="card"><b>도착 확인 완료</b><p>마지막 단서를 확인하고 응모해 주세요.</p><a class="btn navy" href="#done">배달 완료 · 응모 화면 보기</a></div>' :
+      '<form class="card" id="af" autocomplete="off" novalidate>'+
+      '<label class="q" for="code">예술촌 1층 우편함 옆 포스터의 도착 코드를 입력하세요</label>'+
+      '<input class="ans" id="code" type="text" enterkeyhint="done" placeholder="도착 코드" autocapitalize="off" spellcheck="false">'+
+      '<div class="msg" id="msg" role="status"></div><button class="btn" type="submit">배달 완료하기</button></form>';
+    return '<p class="eyebrow">FINAL MISSION · 마지막 미션</p><h1 tabindex="-1">정원은 누구일까요?</h1>'+
+      '<p style="margin-top:12px">사진관 주인 정원을 닮은 후보는 넷이에요. 배달 가방의 힌트를 맞춰 보세요.</p>'+c+
+      '<section class="final-candidate-destination"><h2>이제 정원에게 편지를 전해주세요!</h2>'+
+      '<div class="env-card"><div class="inner"><h3>마지막 배달지</h3><p><b>군산시민예술촌 1층</b></p>'+
+      '<iframe class="final-dest-map" title="군산시민예술촌으로 가는 실시간 네이버 지도" src="design-map.html?embed=destination&amp;v=36" allow="geolocation" loading="lazy"></iframe>'+
+      '<p class="final-hours">'+esc(CONFIG.HOURS)+'</p>'+
+      (state.arrivedAt?'':'<p class="muted" style="font-size:13px">도착 코드는 거리나 온라인에는 없어요. 예술촌 안에서만 볼 수 있어요.</p>')+
+      arrival+'</div></div></section><a class="btn ghost" href="#map">배달 가방</a>';
   }
 
   /* ---------- 라우터 ---------- */
@@ -874,6 +921,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
   function route() {
     var h = (location.hash || '#home').slice(1);
     if (h === 'garden') h = 'map';
+    if (h === 'arrive') h = 'reply';
     var m = /^s([1-9])$/.exec(h);
     var hm = /^h([1-9])$/.exec(h);
     var html;
@@ -936,7 +984,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       });
       return;
     }
-    if (h === 'arrive') {
+    if (h === 'reply') {
       var af = document.getElementById('af'); if (!af) return;
       af.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -951,6 +999,8 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       });
     }
     if (h === 'done') {
+      var fb = document.getElementById('formBtn');
+      if (fb) fb.addEventListener('click',function(){track('form_click');});
       var b = document.getElementById('staffBtn'); if (!b) return;
       var armed = false;
       b.addEventListener('click', function () {
@@ -1261,31 +1311,37 @@ $app.addEventListener('click', function (e) {
     setTimeout(function(){
       if(location.hash!==hash || (!preview && !(level===9 ? allPending : giftPending))) return;
       if($app.querySelector('.dl-destination-dialog')) return;
-      var all=level===9;
+      var all=level===9, manual=level===0;
       var box=document.createElement('dialog');
       box.className='dl-destination-dialog';
       box.setAttribute('aria-labelledby','dl-dest-title');
       box.innerHTML='<button type="button" class="dl-r-close" aria-label="닫기">×</button>'+
+        (manual?'<div class="dl-dest-top"><h2 id="dl-dest-title">마지막 배달지</h2><p><b>군산시민예술촌 1층</b></p></div>':
         '<div class="dl-dest-top"><div class="dl-r-toast-icon" aria-hidden="true">'+(all?'💌':'🎁')+'</div>'+
         '<div class="dl-dest-count">편지 수집 '+level+'/9 달성</div>'+
         '<h2 id="dl-dest-title">'+(all?'모든 편지를 모았어요!':'배달부님의 선물이 준비됐어요!')+'</h2>'+
-        '<p>'+(all?'배달부님, 이제 마지막 배달만 남았어요.':'편지 3통 수집 완료! 예술촌에서 선물을 받아 가세요.')+'</p>'+particles(false)+'</div>'+
+        '<p>'+(all?'배달부님, 이제 마지막 배달만 남았어요.':'편지 3통 수집 완료! 예술촌에서 선물을 받아 가세요.')+'</p>'+particles(false)+'</div>')+
         '<h3 class="dl-dest-heading">📍 마지막 배달지 가는 길</h3>'+
         '<iframe class="dl-dest-frame" title="군산시민예술촌으로 가는 실시간 네이버 지도" src="design-map.html?embed=destination&amp;v=33" allow="geolocation"></iframe>'+
 
 
-        '<button type="button" class="btn ghost dl-dest-continue">'+(all?'배달 가방 확인하기':'이어서 편지 배달하기')+'</button>';
+        '<button type="button" class="btn ghost dl-dest-continue">'+(manual?'마지막 미션으로 가기':all?'배달 가방 확인하기':'이어서 편지 배달하기')+'</button>';
       $app.appendChild(box);
       var before=document.activeElement;
       function close(){if(box.open)box.close();else box.remove();}
       box.addEventListener('close',function(){box.remove();if(before&&before.isConnected)try{before.focus({preventScroll:true})}catch(e){}});
       box.querySelector('.dl-r-close').addEventListener('click',close);
-      box.querySelector('.dl-dest-continue').addEventListener('click',function(){close();if(all&&location.hash!=='#map')location.hash='#map';});
+      box.querySelector('.dl-dest-continue').addEventListener('click',function(){close();if(manual)location.hash='#garden';else if(all&&location.hash!=='#map')location.hash='#map';});
       box.addEventListener('click',function(e){if(e.target===box){var r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();}});
       if(typeof box.showModal==='function')box.showModal();else{box.setAttribute('open','');box.style.position='fixed';box.style.inset='0';box.style.zIndex='9999';}
       if(!preview){if(all){allPending=false;giftPending=false;}else giftPending=false;}
     },0);
   }
+  $app.addEventListener('click',function(e){
+    var clue=e.target.closest('[data-clue]');
+    if(clue){var idx=Number(clue.dataset.clue);revealedClues[idx]=!revealedClues[idx];clue.setAttribute('aria-expanded',String(revealedClues[idx]));return;}
+    if(e.target.closest('[data-destination]')) showDestination(0,true);
+  });
   function showReward(hidden) {
     if(!hidden){if(allPending)showDestination(9,false);else if(giftPending)showDestination(3,false);return;}
     if (!hiddenPending) return;
@@ -1340,7 +1396,7 @@ $app.addEventListener('click', function (e) {
     var html = oldMap();
     var start = html.indexOf('<h2>숨은 우체통 ');
     var list = html.indexOf('<div class="card"><ul class="hid grid">',start);
-    var end = html.indexOf('<h2>마지막 배달지</h2>',list);
+    var end = html.indexOf('<section class="final-mission"',list);
     if (start < 0 || list < 0 || end < 0) return html;
     return html.slice(0,start)+'<details class="dl-bonus"><summary><span class="dl-bonus-label">✦ BONUS MISSION</span><span class="dl-bonus-title">특별 임무 : 6개의 숨은 이야기</span><span class="dl-bonus-sub">숨은 이야기 '+hiddenCount()+' / '+hiddenGoal+(hiddenCount()>=hiddenGoal?' · 숨은 선물 발견!':' · 숨은 선물 찾기')+'</span></summary><div class="dl-bonus-body"><h2>이야기 속에 선물이 숨어 있어요!</h2><p>거리 곳곳에 숨겨진 여섯 개의 이야기.<br>모든 이야기를 발견한 배달부님에게는 또 하나의 선물이 기다리고 있답니다.</p><p class="muted">우체통을 찾았다면 사진을 눌러 단서를 입력해 보세요.</p>'+html.slice(list,end)+'</div></details>'+html.slice(end);
   };
@@ -1351,6 +1407,7 @@ $app.addEventListener('click', function (e) {
     if (state.arrivedAt && hiddenCount() >= hiddenGoal) {
       html = html.replace('<a class="btn navy" href="#reply" style="margin-top:12px">','<div class="dl-reward" style="border-left-color:#b08c43"><strong style="color:#98732c">✦ 배달부님의 숨은 선물 발견!</strong>이 화면을 예술촌 직원에게 보여 주세요.</div><a class="btn navy" href="#reply" style="margin-top:12px">');
     }
+    if(state.arrivedAt) html=html.replace('<a class="btn navy" href="#reply" style="margin-top:12px">정원에게 답장 · 응모하기</a>',entryHTML());
     return html;
   };
 
