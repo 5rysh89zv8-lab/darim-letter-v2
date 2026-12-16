@@ -1500,9 +1500,6 @@ $app.addEventListener('click', function (e) {
   var oldDone = vDone;
   vDone = function () {
     var html = oldDone().replace('기념 마그넷 받기','배달부님의 선물 받기').replace('기념 마그넷은 편지 ','배달부님의 선물은 편지 ');
-    if (state.arrivedAt && hiddenCount() >= hiddenGoal) {
-      html = html.replace('<a class="btn navy" href="#reply" style="margin-top:12px">','<div class="dl-reward" style="border-left-color:#b08c43"><strong style="color:#98732c">✦ 배달부님의 숨은 선물 발견!</strong>이 화면을 예술촌 직원에게 보여 주세요.</div><a class="btn navy" href="#reply" style="margin-top:12px">');
-    }
     if(state.arrivedAt) html=html.replace('<a class="btn navy" href="#reply" style="margin-top:12px">정원에게 답장 · 응모하기</a>',entryHTML());
     return html;
   };
