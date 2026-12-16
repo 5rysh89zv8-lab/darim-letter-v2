@@ -954,14 +954,12 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
     var arrival = state.arrivedAt ?
       '<div class="card"><b>도착 확인 완료</b><p>마지막 단서를 확인하고 응모해 주세요.</p><a class="btn navy" href="#done">배달 완료 · 응모 화면 보기</a></div>' :
       '<form class="card" id="af" autocomplete="off" novalidate>'+
-      '<label class="q" for="code">예술촌 1층 우편함 옆 포스터의 도착 코드를 입력하세요</label>'+
+      '<label class="q" for="code">도착 코드를 입력하세요</label>'+
       '<input class="ans" id="code" type="text" enterkeyhint="done" placeholder="도착 코드" autocapitalize="off" spellcheck="false">'+
       '<div class="msg" id="msg" role="status"></div><button class="btn" type="submit">배달 완료하기</button></form>';
     return '<section class="final-candidate-destination"><h2>이제 정원에게 편지를 전해주세요!</h2>'+
       '<div class="env-card"><div class="inner"><h3>마지막 배달지</h3><p><b>군산시민예술촌 1층</b></p>'+
       '<iframe class="final-dest-map" title="군산시민예술촌으로 가는 실시간 네이버 지도" src="design-map.html?embed=destination&amp;v=39" allow="geolocation" loading="lazy"></iframe>'+
-      '<p class="final-hours">'+esc(CONFIG.HOURS)+'</p>'+
-      (state.arrivedAt?'':'<p class="muted" style="font-size:13px">도착 코드는 거리나 온라인에는 없어요. 예술촌 안에서만 볼 수 있어요.</p>')+
       arrival+'</div></div></section><a class="btn ghost" href="#map">배달 가방</a>';
   }
 
