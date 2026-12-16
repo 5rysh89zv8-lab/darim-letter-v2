@@ -577,6 +577,27 @@ body .dl-bonus-body{background:#fffdf9}
 .candidate-grid .ci{display:block;width:100%;flex:none;aspect-ratio:3/4;overflow:hidden;background:#f3e8d6}
 .candidate-grid .ci img{width:100%;height:100%;object-fit:contain;display:block;border-radius:2px}
 .candidate-grid h3{margin:0;text-align:center;font-size:16px;line-height:1.4;padding:2px 0 3px}
+/* Compact two-row delivery board. */
+.bag-station-board{margin:7px 0 0}
+.bag-mail-row{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));align-items:end;border-bottom:2px solid #a49a89;padding:0 5px;gap:0}
+.bag-mail-row+.bag-mail-row{margin-top:9px}
+.bag-mail{display:flex;justify-content:center;align-items:flex-end;min-width:0;min-height:46px;border:0;background:none;padding:0;cursor:pointer;appearance:none}
+.bag-mail svg{display:block;width:35px;height:46px;margin-bottom:-1px;overflow:visible}
+.bag-mail-shape{fill:#a5a5a0;stroke:#888883}
+.bag-mail.is-done .bag-mail-shape{fill:#cc1032;stroke:#a50b28}
+.bag-mail[aria-expanded=true] .bag-mail-shape{stroke:#202020;stroke-width:2.5}
+.bag-mail:focus-visible{outline:2px solid #cc1032;outline-offset:2px}
+.bag-station-preview{position:relative;display:flex;align-items:center;gap:9px;margin:10px 0 0;padding:6px;border:1px solid #202020;background:#fffdf9;border-radius:3px}
+.bag-station-preview[hidden]{display:none!important}
+.bag-preview-photos{width:76px;height:96px;flex:0 0 76px;display:grid;grid-template-rows:minmax(0,1fr);gap:2px;background:#f3e8d6}
+.bag-preview-photos.two{grid-template-rows:repeat(2,minmax(0,1fr))}
+.bag-preview-photos img{display:block;width:100%;height:100%;object-fit:contain;min-height:0;border-radius:2px}
+.bag-preview-text{flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:3px 2px}
+.bag-preview-status{font-size:12px;line-height:1.3;font-weight:700;color:#666;padding-right:25px}
+.bag-preview-status.done{color:#cc1032}
+.bag-preview-text strong{font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.bag-preview-text .btn{min-height:32px;font-size:12px;line-height:1.3;padding:5px 4px;margin:2px 0 0;box-shadow:none}
+.bag-preview-close{position:absolute;right:4px;top:3px;width:29px;height:29px;border:0;background:none;color:#666;font-size:22px;line-height:1;cursor:pointer;padding:0}
 </style>
 </head>
 <body>
@@ -764,21 +785,44 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
         '<span class="clue-label">단서 '+(i+1)+'</span><span class="clue-touch">touch!</span><span class="clue-content">'+(lock?'도착 코드 입력 후 공개':esc(c.text))+'</span></button>';
     }).join('')+'</div>';
   }
+  function stationBoardHTML(){
+    function row(stations){
+      return '<div class="bag-mail-row" style="--count:'+stations.length+'">'+stations.map(function(s){
+        var done=!!state.opened['s'+s.id];
+        return '<button type="button" class="bag-mail'+(done?' is-done':'')+'" data-bag-station="'+s.id+'" aria-label="'+esc(s.id+'번 정거장 '+s.name+(done?' 수집 완료':' 배달 전'))+'" aria-expanded="false" aria-controls="bag-station-preview">'+
+          '<svg viewBox="0 0 44 58" aria-hidden="true"><path class="bag-mail-shape" d="M8 49V16C8 7 14 2 22 2S36 7 36 16V49H40V57.5H4V49Z" stroke-width="1" stroke-linejoin="round"/><rect x="14" y="12" width="16" height="4" rx="1" fill="#fffdf7"/><text x="22" y="37" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="17" fill="#fff">'+s.id+'</text></svg></button>';
+      }).join('')+'</div>';
+    }
+    return '<section class="bag-station-board" aria-label="배달 정거장">'+row(S.slice(0,4))+row(S.slice(4,9))+
+      '<div id="bag-station-preview" class="bag-station-preview" hidden></div></section>';
+  }
+  function showBagStation(id){
+    var panel=document.getElementById('bag-station-preview');
+    if(!panel)return;
+    var previous=Number(panel.dataset.station||0);
+    var s=S.find(function(x){return x.id===id;});
+    var open=!!s&&(panel.hidden||previous!==id);
+    $app.querySelectorAll('[data-bag-station]').forEach(function(b){
+      b.setAttribute('aria-expanded',String(open&&Number(b.dataset.bagStation)===id));
+    });
+    if(!open){panel.hidden=true;panel.innerHTML='';delete panel.dataset.station;return;}
+    var done=!!state.opened['s'+id], photos=(CONFIG.PHOTOS||{})['s'+id]||[];
+    panel.dataset.station=id;
+    panel.innerHTML='<div class="bag-preview-photos'+(photos.length>1?' two':'')+'">'+photos.map(function(src,i){
+      return '<img src="'+esc(src)+'" alt="'+esc(s.name)+' 우체통 사진'+(photos.length>1?' '+(i+1):'')+'">';
+    }).join('')+'</div><div class="bag-preview-text"><span class="bag-preview-status'+(done?' done':'')+'">정거장 '+id+' · '+(done?'수집 완료':'배달 전')+'</span>'+
+      '<strong>'+esc(s.name)+'</strong><a class="btn" href="#s'+id+'">'+(done?'편지 다시 읽기':'문제 풀기')+'</a></div>'+
+      '<button type="button" class="bag-preview-close" data-bag-close aria-label="정거장 사진 닫기">×</button>';
+    panel.hidden=false;
+  }
   function vMap() {
-    var n = openedCount(), dots = '';
-    S.forEach(function (s) { dots += '<span class="' + (state.opened['s' + s.id] ? 'on' : '') + '"></span>'; });
-    var renderStation = function (s) {
-      var o = !!state.opened['s' + s.id];
-      return '<li><a class="st" href="#s' + s.id + '" style="--c:' + s.color + '">' +
-        (((CONFIG.PHOTOS || {})['s' + s.id] || [])[0] ? '<span class="tb"><img src="' + esc(CONFIG.PHOTOS['s' + s.id][0]) + '" alt="" loading="lazy"><b>' + s.id + '</b></span>' : '<span class="num">' + s.id + '</span>') + '<span class="txt"><span class="nm">' + esc(s.name) + '</span><span class="pl">' + esc(s.place) + '</span></span>' +
-        '<span class="chip ' + (o ? 'open' : '') + '">' + (o ? '수집 완료' : '배달 전') + '</span></a></li>';
-    }; var list = S.filter(function(s){return !state.opened['s'+s.id];}).map(renderStation).join(''); var completedList = S.filter(function(s){return !!state.opened['s'+s.id];}).map(renderStation).join('');
+    var n = openedCount();
     var clues = finalCluesHTML();
     return '<p class="eyebrow">DELIVERY BAG</p><h1 tabindex="-1" class="dl-map-title">나의 배달 가방</h1>' +
       progressHTML(n, hiddenCount()) +
       '<p class="muted" style="font-size:15px">그림 우체통 앞에서 번호를 눌러 단서를 입력하세요.</p>' +
       '<a class="btn" style="margin:14px 0 16px" href="design-map.html">배달시작!</a>' +
-      '<h2>남은 배달 정거장 ('+(S.length-n)+'곳)</h2>'+(list?'<ul class="st-list st-grid">'+list+'</ul>':'')+(n?'<details class="mapbox dl-completed"><summary>'+(n===S.length?'모든 편지를 수집했어요!':'수집 완료한 편지 ('+n+'통)')+'</summary><div style="padding:12px;"><ul class="st-list">'+completedList+'</ul></div></details>':'')+
+      '<h2>'+(n===S.length?'모든 편지를 수집했어요!':'남은 배달 정거장 ('+(S.length-n)+'곳)')+'</h2>'+stationBoardHTML()+
       '<section class="final-mission" id="garden-clues" tabindex="-1"><div class="final-heading"><p class="eyebrow">FINAL MISSION</p><h2>마지막 미션</h2><strong>정원을 찾아 주세요!</strong></div>'+
       '<div class="env-card"><div class="inner"><p class="clue-intro">사진관 주인 <b>정원</b>을 닮은 우체통이 이 거리에 있어요.</p>'+clues+
       '<a class="btn" href="#reply">정원 후보 확인하기</a></div></div></section>';
@@ -1363,6 +1407,9 @@ $app.addEventListener('click', function (e) {
   $app.addEventListener('click',function(e){
     var clue=e.target.closest('[data-clue]');
     if(clue){var idx=Number(clue.dataset.clue);revealedClues[idx]=!revealedClues[idx];clue.setAttribute('aria-expanded',String(revealedClues[idx]));return;}
+    var stationButton=e.target.closest('[data-bag-station]');
+    if(stationButton){showBagStation(Number(stationButton.dataset.bagStation));return;}
+    if(e.target.closest('[data-bag-close]')){var active=$app.querySelector('[data-bag-station][aria-expanded=true]');showBagStation(0);if(active)active.focus({preventScroll:true});return;}
     if(e.target.closest('[data-destination]')) showDestination(0,true);
   });
   function showReward(hidden) {
