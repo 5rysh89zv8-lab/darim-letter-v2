@@ -555,6 +555,8 @@ body .dl-bonus-body{background:#fffdf9}
 .final-clue{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;height:112px;padding:5px 2px;border:1px solid #cc1032;border-radius:3px;background:#f3e8d6;color:#202020;font:700 12px/1.35 var(--sans);cursor:pointer;text-align:center;overflow-wrap:anywhere}
 .final-clue svg{width:26px;height:20px;flex:none;color:#cc1032}
 .final-clue .clue-content{display:none;font-weight:600;font-size:12px;line-height:1.4}
+.final-clue .clue-touch{font-size:10px;line-height:1.2;font-weight:600;color:#cc1032}
+.final-clue[aria-expanded=true] .clue-touch{display:none}
 .final-clue[aria-expanded=true]{background:#fff7e8}
 .final-clue[aria-expanded=true] svg{display:none}
 .final-clue[aria-expanded=true] .clue-content{display:block}
@@ -754,7 +756,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       var lock=c.afterArrival&&!state.arrivedAt, open=!!revealedClues[i];
       return '<button type="button" class="final-clue'+(lock?' is-locked':'')+'" data-clue="'+i+'" aria-expanded="'+open+'">'+
         '<svg viewBox="0 0 28 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="1.5" width="25" height="19" rx="2"/><path d="M2 3L14 12 26 3"/></svg>'+
-        '<span class="clue-label">단서 '+(i+1)+'</span><span class="clue-content">'+(lock?'도착 코드 입력 후 공개':esc(c.text))+'</span></button>';
+        '<span class="clue-label">단서 '+(i+1)+'</span><span class="clue-touch">touch!</span><span class="clue-content">'+(lock?'도착 코드 입력 후 공개':esc(c.text))+'</span></button>';
     }).join('')+'</div>';
   }
   function vMap() {
