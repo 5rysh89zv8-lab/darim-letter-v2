@@ -769,22 +769,26 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
         '<span class="chip ' + (o ? 'open' : '') + '">' + (o ? '수집 완료' : '배달 전') + '</span></a></li>';
     }; var list = S.filter(function(s){return !state.opened['s'+s.id];}).map(renderStation).join(''); var completedList = S.filter(function(s){return !!state.opened['s'+s.id];}).map(renderStation).join('');
     var clues = finalCluesHTML();
-    var hid = CONFIG.HIDDEN.map(function(h,i){return i;}).filter(function(i){return CONFIG.HIDDEN[i];}).sort(function(a,b){return Number(!!state.hidden['h'+(a+1)])-Number(!!state.hidden['h'+(b+1)])||a-b;}).map(function(i){var h=CONFIG.HIDDEN[i];
-      var src = hidPhotos(i)[0], found = !!state.hidden['h' + (i + 1)];
-      return '<li><a class="hl" href="#h' + (i + 1) + '">' + (src ? '<img src="' + esc(src) + '" alt="' + esc(h.name) + ' 우체통 사진" loading="lazy">' : '<span class="noimg">사진 없음</span>') +
-        '<em class="hs ' + (found ? 'on' : '') + '">' + (found ? '발견 완료' : '찾으면 눌러요') + '</em>' + esc(h.name) + '<span>' + esc(h.where) + '</span></a></li>';
-    }).join('');
     return '<p class="eyebrow">DELIVERY BAG</p><h1 tabindex="-1" class="dl-map-title">나의 배달 가방</h1>' +
       progressHTML(n, hiddenCount()) +
       '<p class="muted" style="font-size:15px">그림 우체통 앞에서 번호를 눌러 단서를 입력하세요.</p>' +
       '<a class="btn ghost" style="margin:14px 0 16px" href="design-map.html">실시간 배달 지도 보기</a>' +
       '<h2>남은 배달 정거장 ('+(S.length-n)+'곳)</h2>'+(list?'<ul class="st-list st-grid">'+list+'</ul>':'')+(n?'<details class="mapbox dl-completed"><summary>'+(n===S.length?'모든 편지를 수집했어요!':'수집 완료한 편지 ('+n+'통)')+'</summary><div style="padding:12px;"><ul class="st-list">'+completedList+'</ul></div></details>':'')+
-      '<h2>숨은 우체통 ' + CONFIG.HIDDEN.length + '개</h2>' +
-      '<p class="muted" style="font-size:16px">길에서 찾았다면 눌러서 단서를 넣어 보세요. 숨은 이야기가 열려요. (' + hiddenCount() + '/' + CONFIG.HIDDEN.length + ')</p>' +
-      '<div class="card"><ul class="hid grid">' + hid + '</ul></div>' +
       '<section class="final-mission" id="garden-clues" tabindex="-1"><div class="final-heading"><p class="eyebrow">FINAL MISSION</p><h2>마지막 미션</h2><strong>정원을 찾아 주세요!</strong></div>'+
       '<div class="env-card"><div class="inner"><p class="clue-intro">사진관 주인 <b>정원</b>을 닮은 우체통이 이 거리에 있어요.</p>'+clues+
       '<a class="btn" href="#reply">정원 후보 확인하기</a></div></div></section>';
+  }
+
+  function vBonus() {
+    var hid = CONFIG.HIDDEN.map(function(h,i){return i;}).filter(function(i){return CONFIG.HIDDEN[i];}).sort(function(a,b){return Number(!!state.hidden['h'+(a+1)])-Number(!!state.hidden['h'+(b+1)])||a-b;}).map(function(i){var h=CONFIG.HIDDEN[i];
+      var src = hidPhotos(i)[0], found = !!state.hidden['h' + (i + 1)];
+      return '<li><a class="hl" href="#h' + (i + 1) + '">' + (src ? '<img src="' + esc(src) + '" alt="' + esc(h.name) + ' 우체통 사진" loading="lazy">' : '<span class="noimg">사진 없음</span>') +
+        '<em class="hs ' + (found ? 'on' : '') + '">' + (found ? '발견 완료' : '찾으면 눌러요') + '</em>' + esc(h.name) + '<span>' + esc(h.where) + '</span></a></li>';
+    }).join('');
+    return '<section class="bonus-page"><p class="dl-bonus-label">✦ BONUS MISSION</p><h1 tabindex="-1">특별 임무</h1><h2 class="bonus-page-title">6개의 숨은 이야기</h2>'+
+      '<div class="dl-bonus bonus-page-card"><div class="bonus-page-progress"><strong>숨은 이야기 '+hiddenCount()+' / '+CONFIG.HIDDEN.filter(Boolean).length+'</strong><span>'+(hiddenCount()>=CONFIG.HIDDEN.filter(Boolean).length?'숨은 선물 발견!':'숨은 선물 찾기')+'</span><div class="dl-meter"><i style="width:'+(100*hiddenCount()/CONFIG.HIDDEN.filter(Boolean).length)+'%"></i></div></div>'+
+      '<div class="dl-bonus-body"><h2>이야기 속에 선물이 숨어 있어요!</h2><p>거리 곳곳에 숨겨진 여섯 개의 이야기.<br>모든 이야기를 발견한 배달부님에게는 또 하나의 선물이 기다리고 있답니다.</p><p class="muted">우체통을 찾았다면 사진을 눌러 단서를 입력해 보세요.</p><div class="card"><ul class="hid grid">'+hid+'</ul></div></div></div>'+
+      '<a class="btn ghost" href="#map">배달 가방으로 돌아가기</a></section>';
   }
 
   function letterHTML(s, animate) {
@@ -833,7 +837,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       h.story.body.map(function (b) { return '<p>' + esc(b) + '</p>'; }).join('') +
       '<p class="sign">— ' + esc(h.story.sign) + '</p></div></article>' +
       '<p class="ask" style="font-size:17px">거리 속 숨은 이야기를 발견했어요!</p>' +
-      '<div class="stack"><a class="btn navy" href="#map">배달 가방으로</a></div>';
+      '<div class="stack"><a class="btn navy" href="#bonus">특별 임무로 돌아가기</a></div>';
   }
   function vHidden(id) {
     var h = CONFIG.HIDDEN[id - 1], ph = hidPhotos(id - 1);
@@ -848,7 +852,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       '<input class="ans" id="ans" type="text" enterkeyhint="done" placeholder="우체통에서 발견한 단서 입력" autocapitalize="off" spellcheck="false">' +
       '<div class="msg ' + (tries >= 2 ? 'hint' : '') + '" id="msg" role="status">' + (tries >= 2 ? '살짝 힌트: ' + esc(h.hint) : '') + '</div>' +
       '<button class="btn" type="submit">숨은 이야기 열기</button></form>' +
-      '<div class="nav-st"><a class="btn ghost" href="#map">배달 가방</a></div></div>';
+      '<div class="nav-st"><a class="btn ghost" href="#bonus">특별 임무로 돌아가기</a></div></div>';
   }
 
   function vArrive() {
@@ -919,7 +923,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
 
   /* ---------- 라우터 ---------- */
   var firstRender = true;
-  var ROUTES = { home: 1, map: 1, arrive: 1, done: 1, reply: 1 };
+  var ROUTES = { home: 1, map: 1, arrive: 1, done: 1, reply: 1, bonus: 1 };
   function route() {
     var h = (location.hash || '#home').slice(1);
     if (h === 'garden') h = 'map';
@@ -929,7 +933,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
     var html;
     if (m && S[+m[1] - 1]) html = vStation(+m[1]);
     else if (hm && CONFIG.HIDDEN[+hm[1] - 1]) html = vHidden(+hm[1]);
-    else if (ROUTES[h]) html = { home: vHome, map: vMap, arrive: vArrive, done: vDone, reply: vReply }[h]();
+    else if (ROUTES[h]) html = { home: vHome, map: vMap, arrive: vArrive, done: vDone, reply: vReply, bonus: vBonus }[h]();
     else { h = 'home'; html = vHome(); }
     $app.innerHTML = html;
     if (h === 'map') pendingBag = false;
@@ -1211,11 +1215,18 @@ $app.addEventListener('click', function (e) {
     .dl-r-card.dl-r-hidden {background:#fffcf3}
     .dl-r-card.dl-r-hidden.earned {border-color:#b08c43}
     .dl-r-card.dl-r-hidden strong {color:#98732c}
-    .dl-r-hidden[data-bonus-toggle]{cursor:pointer}
-    .dl-r-hidden[data-bonus-toggle]:focus-visible{outline:2px solid #98732c;outline-offset:3px}
-    .dl-r-hidden[data-bonus-toggle][aria-expanded=true]{border-color:#b39348}
-    .dl-bonus[hidden]{display:none!important}
-    .dl-bonus#bonus-panel{margin:10px 0 16px}
+    .dl-r-hidden[href="#bonus"]{cursor:pointer;text-decoration:none;display:block;color:inherit}
+    .dl-r-hidden[href="#bonus"]:focus-visible{outline:2px solid #98732c;outline-offset:3px}
+    .dl-r-hidden .bonus-link-hint{color:#98732c;font-size:11px;font-weight:700;margin-top:4px}
+    .bonus-page .dl-bonus-label{font-size:12px;margin:0 0 5px}
+    .bonus-page h1{margin:0 0 4px}
+    .bonus-page-title{margin:0;color:#98732c;font-size:20px}
+    .bonus-page .bonus-page-card{margin:14px 0 18px}
+    .bonus-page-progress{padding:14px 15px;background:#fffdf9;color:#98732c}
+    .bonus-page-progress strong{display:block;font-size:20px}
+    .bonus-page-progress span{display:block;font-size:12px;margin:2px 0 8px}
+    .bonus-page-progress .dl-meter i{background:#b08c43}
+    .bonus-page .dl-bonus-body h2{margin:0 0 8px}
     .dl-r-card.dl-r-hidden .dl-meter i {background:#b08c43}
     .dl-r-icon {float:right;display:inline-block;font:normal 22px/1.6 sans-serif;transform:none}
     .dl-count .dl-r-status {margin-top:9px;padding-top:8px;border-top:1px solid #e9dfce;font-size:12px;line-height:1.5;font-weight:700;color:#c8102e}
@@ -1347,8 +1358,6 @@ $app.addEventListener('click', function (e) {
   $app.addEventListener('click',function(e){
     var clue=e.target.closest('[data-clue]');
     if(clue){var idx=Number(clue.dataset.clue);revealedClues[idx]=!revealedClues[idx];clue.setAttribute('aria-expanded',String(revealedClues[idx]));return;}
-    if(e.target.closest('[data-bonus-toggle]')){setBonusOpen(!bonusOpen);return;}
-    if(e.target.closest('#bonus-panel > summary')){e.preventDefault();setBonusOpen(false);var trigger=$app.querySelector('[data-bonus-toggle]');if(trigger)trigger.focus({preventScroll:true});return;}
     if(e.target.closest('[data-destination]')) showDestination(0,true);
   });
   function showReward(hidden) {
@@ -1391,24 +1400,12 @@ $app.addEventListener('click', function (e) {
       var done = value >= goal;
       var status = hidden ? (done?'숨은 선물 발견!':'숨은 선물까지 '+(goal-value)+'개') :
         (state.magnetAt?'선물 수령 완료':done?'선물 수령 가능!':'선물까지 '+(goal-value)+'통');
-      return '<div class="dl-count dl-r-card'+(hidden?' hidden dl-r-hidden':'')+(done?' earned':'')+(!hidden&&pendingBag&&!reduce?' dl-bagflash':'')+'"'+(hidden?' data-bonus-toggle role="button" tabindex="0" aria-controls="bonus-panel" aria-expanded="false"':'')+'>'+
+      return (hidden?'<a href="#bonus"':'<div')+' class="dl-count dl-r-card'+(hidden?' hidden dl-r-hidden':'')+(done?' earned':'')+(!hidden&&pendingBag&&!reduce?' dl-bagflash':'')+'">'+
         '<span>'+label+'</span><strong>'+value+' / '+total+'<i class="dl-r-icon" aria-hidden="true">'+(hidden?'✦':'🎁')+'</i></strong>'+
         '<div class="dl-meter" role="progressbar" aria-label="'+label+'" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+value+'"><i style="width:'+(100*value/total)+'%"></i></div>'+
-        '<span class="dl-r-status">'+status+'</span></div>';
+        '<span class="dl-r-status">'+status+'</span>'+(hidden?'<span class="bonus-link-hint">특별 임무 바로가기 →</span></a>':'</div>');
     }
-    return '<div class="dl-progress">'+card('수집한 편지',n,S.length,false)+card('숨은 이야기',h,hiddenGoal,true)+'</div><!--bonus-slot-->';
-  };
-
-  // 기존 숨은 우체통 사진 목록을 그대로 접기·펼치기로 감싸기
-  var oldMap = vMap;
-  vMap = function () {
-    var html = oldMap();
-    var start = html.indexOf('<h2>숨은 우체통 ');
-    var list = html.indexOf('<div class="card"><ul class="hid grid">',start);
-    var end = html.indexOf('<section class="final-mission"',list);
-    if (start < 0 || list < 0 || end < 0) return html;
-    var panel='<details class="dl-bonus" id="bonus-panel" open hidden><summary><span class="dl-bonus-label">✦ BONUS MISSION</span><span class="dl-bonus-title">특별 임무 : 6개의 숨은 이야기</span><span class="dl-bonus-sub">숨은 이야기 '+hiddenCount()+' / '+hiddenGoal+(hiddenCount()>=hiddenGoal?' · 숨은 선물 발견!':' · 숨은 선물 찾기')+'</span></summary><div class="dl-bonus-body"><h2>이야기 속에 선물이 숨어 있어요!</h2><p>거리 곳곳에 숨겨진 여섯 개의 이야기.<br>모든 이야기를 발견한 배달부님에게는 또 하나의 선물이 기다리고 있답니다.</p><p class="muted">우체통을 찾았다면 사진을 눌러 단서를 입력해 보세요.</p>'+html.slice(list,end)+'</div></details>';
-    return (html.slice(0,start)+html.slice(end)).replace('<!--bonus-slot-->',panel);
+    return '<div class="dl-progress">'+card('수집한 편지',n,S.length,false)+card('숨은 이야기',h,hiddenGoal,true)+'</div>';
   };
 
   var oldDone = vDone;
@@ -1465,30 +1462,13 @@ $app.addEventListener('click', function (e) {
   }
   window.addEventListener('resize', fitStationNames);
   var oldRoute = route;
-  var lastHash = '', bonusOpen = false;
-  function setBonusOpen(open){
-    bonusOpen=!!open;
-    var panel=$app.querySelector('#bonus-panel'), trigger=$app.querySelector('[data-bonus-toggle]');
-    if(panel){panel.open=true;panel.hidden=!bonusOpen;}
-    if(trigger)trigger.setAttribute('aria-expanded',String(bonusOpen));
-  }
-  $app.addEventListener('keydown',function(e){
-    if(e.target.matches('[data-bonus-toggle]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setBonusOpen(!bonusOpen);}
-  });
   route = function () {
-    var previous = lastHash;
-    var prior = $app.querySelector('.dl-bonus');
-    if (prior) bonusOpen = !prior.hidden;
     oldRoute.apply(this, arguments);
     watchStationNames();
-    lastHash = location.hash;
+    if(location.hash==='#bonus'){
+      if(hiddenPending)showReward(true);
+    }
     if (location.hash === '#map' || location.hash === '#garden') {
-      var bonus = $app.querySelector('.dl-bonus');
-      var fromHidden = /^#h[1-9]$/.test(previous);
-      if (bonus) {
-        setBonusOpen(fromHidden || bonusOpen);
-        if (fromHidden) { bonus.scrollIntoView({block:'start'}); }
-      }
       if (giftPending || allPending) showReward(false);
       else if (hiddenPending) showReward(true);
       if (location.hash === '#garden') {
