@@ -959,7 +959,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       box = state.magnetAt
         ? '<div class="magnet"><p class="given">지급 완료</p><p class="muted" style="margin:0">' + fmt(state.magnetAt) + ' · 이 기기는 이미 받았어요</p></div>'
         : '<div class="magnet"><p style="font-size:16px">이 화면을 예술촌 직원에게 보여 주세요.</p>' +
-          '<button class="btn" id="staffBtn" type="button">직원확인</button><p class="muted" id="staffMsg" style="font-size:15px;margin:8px 0 0">직원이 직접 눌러 주세요.</p></div>';
+          '<button class="btn" id="staffBtn" type="button">직원확인</button><p class="muted" id="staffMsg" hidden style="font-size:15px;margin:8px 0 0"></p></div>';
     } else {
       box = '<div class="magnet"><h3>편지 ' + (need - n) + '통만 더!</h3><p style="margin:0;font-size:16px">기념 마그넷은 편지 ' + need + '통 이상 배달하면 받을 수 있어요. 거리로 돌아가 편지를 더 열어 오세요.</p></div>' +
         '<a class="btn ghost" href="#map">배달 가방 보기</a>';
@@ -1092,7 +1092,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       var b = document.getElementById('staffBtn'); if (!b) return;
       var armed = false;
       b.addEventListener('click', function () {
-        if (!armed) { armed = true; b.textContent = '한 번 더 누르면 지급 완료'; document.getElementById('staffMsg').textContent = '직원 확인용이에요. 지급 후에는 이 기기에서 다시 받을 수 없어요.'; return; }
+        if (!armed) { armed = true; b.textContent = '한 번 더 누르면 지급 완료'; var staffMsg = document.getElementById('staffMsg'); staffMsg.textContent = '직원 확인용이에요. 지급 후에는 이 기기에서 다시 받을 수 없어요.'; staffMsg.hidden = false; return; }
         state.magnetAt = Date.now(); save();
         track('magnet_given', { letters: openedCount() });
         route();
