@@ -965,7 +965,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
         '<a class="btn ghost" href="#map">배달 가방 보기</a>';
     }
     return '<h1 tabindex="-1" class="sr">배달 완료</h1>' + stampSvg(fmt(state.arrivedAt)) + '<h2 class="dl-done-title">당신의 배달이 도착했습니다.</h2><p class="muted" style="text-align:center">당신이 모아 온 마음들이 마침내 도착했습니다.</p>' +
-      '<section class="delivery-result-card" aria-label="배달 결과 및 선물 수령"><div class="stats"><div><b>' + n + '통</b><span>배달한 편지</span></div><div><b>' + hiddenCount() + '개</b><span>숨은 이야기</span></div><div><b style="font-size:16px;line-height:2.1">' + fmt(state.arrivedAt) + '</b><span>도착</span></div></div>' +
+      '<section class="delivery-result-card" aria-label="배달 결과 및 선물 수령"><div class="stats"><div><b>' + n + '통</b><span>배달한 편지</span></div><div><b>' + hiddenCount() + '개</b><span>숨은 이야기</span></div><div><b style="font-size:16px;line-height:1.3">' + fmt(state.arrivedAt) + '</b><span>도착</span></div></div>' +
       box + '</section><a class="btn navy" href="#reply" style="margin-top:12px">정원에게 답장 · 응모하기</a>';
   }
 
