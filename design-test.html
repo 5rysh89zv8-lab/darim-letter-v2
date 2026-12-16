@@ -582,7 +582,8 @@ body .dl-bonus-body{background:#fffdf9}
 .candidate-grid h3{margin:0;text-align:center;font-size:16px;line-height:1.4;padding:2px 0 3px}
 /* Compact two-row delivery board. */
 .bag-station-board{margin:7px 0 0}
-.bag-gift-note{text-align:center;font-size:15px;font-weight:400;margin:12px 0 0;line-height:1.5;color:#1f2a44}
+.bag-gift-note{text-align:center;font-size:18px;font-weight:400;letter-spacing:-0.4px;margin:12px 0 0;line-height:1.5;color:#1f2a44}
+.bag-gift-note strong{font-weight:800}
 .bag-mail-row{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));align-items:end;border-bottom:2px solid #a49a89;padding:0 5px;gap:0}
 .bag-mail-row+.bag-mail-row{margin-top:9px}
 .bag-mail{display:flex;justify-content:center;align-items:flex-end;min-width:0;min-height:46px;border:0;background:none;padding:0;cursor:pointer;appearance:none}
@@ -830,7 +831,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       '<a class="btn dl-bag-start" href="design-map.html">배달시작!</a>' +
       progressHTML(n, hiddenCount()) +
       '<h2>'+(n===S.length?'모든 편지를 수집했어요!':'남은 배달 정거장 ('+(S.length-n)+'곳)')+'</h2>'+stationBoardHTML()+
-      '<p class="bag-gift-note">편지 3통을 모으면 선물을 드려요!</p>'+
+      '<p class="bag-gift-note"><strong>편지 3통</strong>을 모으면 <strong>선물</strong>을 드려요!</p>'+
       (finalMissionUnlocked()?'<section class="final-mission" id="garden-clues" tabindex="-1"><div class="env-card"><div class="inner"><div class="final-heading"><p class="eyebrow">FINAL MISSION</p><h2>마지막 미션</h2><span class="final-subtitle">정원을 찾아 주세요!</span></div>'+clues+'<p class="clue-intro">사진관 주인 <b>정원</b>을 닮은 우체통이 이 거리에 있어요.</p>'+
       '<a class="btn" href="#reply">정원 후보 확인하기</a></div></div></section>':'');
   }
