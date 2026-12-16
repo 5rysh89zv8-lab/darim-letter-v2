@@ -650,7 +650,7 @@ body .dl-bonus-body{background:#fffdf9}
     if (!p || !p.length) return '';
     return '<figure class="ph' + (p.length > 1 ? ' two' : '') + '">' +
       p.map(function (src, i) { return '<img src="' + esc(src) + '" alt="' + esc(name) + ' 우체통 사진' + (p.length > 1 ? ' ' + (i + 1) : '') + '" loading="lazy">'; }).join('') +
-      '<figcaption>사진 속 우체통을 찾아, 그 앞에서 단서를 입력하세요</figcaption></figure>';
+      '</figure>';
   }
 
   function mapImg() {
@@ -807,7 +807,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
     var h = CONFIG.HIDDEN[id - 1], ph = hidPhotos(id - 1);
     var pics = ph.length ? '<figure class="ph' + (ph.length > 1 ? ' two' : '') + '">' + ph.map(function (src, i) {
       return '<img src="' + esc(src) + '" alt="' + esc(h.name) + ' 우체통 사진' + (ph.length > 1 ? ' ' + (i + 1) : '') + '" loading="lazy">'; }).join('') +
-      '<figcaption>' + (h.credit ? esc(h.credit) : '사진 속 우체통을 찾아보세요') + '</figcaption></figure>' : '';
+      (h.credit ? '<figcaption>' + esc(h.credit) + '</figcaption>' : '') + '</figure>' : '';
     var head = pics + '<div class="st-head"><p class="eyebrow" style="margin-top:4px">숨은 우체통</p><h1 tabindex="-1">' + esc(h.name) + '</h1><p class="where">' + esc(h.where) + '</p></div>';
     if (state.hidden['h' + id]) return head + storyHTML(h);
     var tries = state.tries['h' + id] || 0;
