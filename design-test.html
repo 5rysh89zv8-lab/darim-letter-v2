@@ -999,7 +999,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
       '<div class="msg" id="msg" role="status"></div><button class="btn" type="submit">배달 완료하기</button></form>';
     return '<section class="final-candidate-destination"><h2>이제 정원에게 편지를 전해주세요!</h2>'+
       '<div class="env-card"><div class="inner"><p style="font-size:18px;font-weight:400;margin:0 0 4px">마지막 배달지: <b>군산시민예술촌 1층</b></p><p style="color:#c8102e;font-weight:800;margin:4px 0 8px">지금 위치에서 걸어서 3분!</p>'+
-      '<iframe class="final-dest-map" title="군산시민예술촌으로 가는 실시간 네이버 지도" src="design-map.html?embed=destination&amp;v=39" allow="geolocation" loading="lazy"></iframe>'+
+      '<iframe class="final-dest-map" title="군산시민예술촌으로 가는 실시간 네이버 지도" src="design-map.html?embed=destination&amp;v=43" allow="geolocation" loading="lazy"></iframe>'+
       arrival+'</div></div></section><a class="btn ghost" href="#map">배달 가방</a>';
   }
 
@@ -1440,7 +1440,7 @@ $app.addEventListener('click', function (e) {
         '<h2 id="dl-dest-title">'+(all?'모든 편지를 모았어요!':'배달부님의 선물이 준비됐어요!')+'</h2>'+
         '<p>'+(all?'배달부님, 이제 마지막 배달만 남았어요.':'편지 3통 수집 완료! 예술촌에서 선물을 받아 가세요.<br>마지막 미션이 공개되었어요!')+'</p>'+particles(false)+'</div>')+
         '<h3 class="dl-dest-heading">📍 마지막 배달지 가는 길</h3>'+
-        '<iframe class="dl-dest-frame" title="군산시민예술촌으로 가는 실시간 네이버 지도" src="design-map.html?embed=destination&amp;v=42" allow="geolocation"></iframe>'+
+        '<iframe class="dl-dest-frame" title="군산시민예술촌으로 가는 실시간 네이버 지도" src="design-map.html?embed=destination&amp;v=43" allow="geolocation"></iframe>'+
 
 
         (level===3?'<button type="button" class="btn letter-continue-btn dl-dest-continue"><span>가방에 담고 이어서 배달</span><span class="letter-continue-note"><strong>편지</strong>를 많이 모을수록 더 큰 <strong>선물</strong>이 기다려요!</span></button><button type="button" class="btn ghost dl-dest-final">마지막 미션 후 선물받기</button>':'<button type="button" class="btn '+(all?'dl-dest-all':'ghost')+' dl-dest-continue">'+(manual?'마지막 미션으로 가기':'마지막 미션 후 선물받기!')+'</button>');
