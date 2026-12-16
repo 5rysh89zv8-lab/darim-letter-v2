@@ -585,8 +585,8 @@ body .dl-bonus-body{background:#fffdf9}
 .final-candidate-destination .card{margin:12px 0 0}
 .final-candidate-destination .final-hours{font-size:12px;color:var(--muted);margin:4px 0}
 .final-entry{margin-top:22px}
-.final-entry-nav{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px;margin-top:10px}
-.final-entry-nav>.btn.ghost{background:#f9f4ea;color:#66574a;border:1px solid #c8b99e;box-shadow:none;font-size:clamp(11px,3.4vw,15px);font-weight:600;min-height:44px;padding:9px 4px;border-radius:3px;min-width:0;margin:0;white-space:nowrap}
+.final-entry-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.final-entry-nav>.btn.ghost{background:#f9f4ea;color:#66574a;border:1px solid #c8b99e;box-shadow:none;font-size:clamp(10px,3.1vw,14px);font-weight:600;min-height:44px;padding:9px 3px;border-radius:3px;min-width:0;margin:0;white-space:nowrap;text-align:center}
 .final-entry-nav>.btn.ghost:active{box-shadow:none;transform:translateY(1px);background:#f0e6d5}
 .paper-entry-steps{--step-gap:18px;--step-icon:38px;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:var(--step-gap);width:100%;margin:12px auto 2px;padding:0;text-align:center;align-items:start}
 .paper-entry-steps>li{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;color:#202020;font-size:clamp(11px,3.15vw,14px);font-weight:700;line-height:1.28;word-break:keep-all}
@@ -954,7 +954,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
     return '<section class="final-entry">'+
       '<div class="env-card"><div class="inner" style="text-align:center"><p style="margin:0;font-size:22px;line-height:1.4"><b>정답공개: 1월 19일</b></p><p style="margin:8px 0 0;word-break:keep-all;line-height:1.45">정답을 맞힌 분들 중 추첨을 통해<br><b style="display:inline-block;white-space:nowrap;font-size:clamp(10px,3.5vw,16px)">&#39;마샬 Emberton II&#39; 블루투스 스피커</b>를 드려요!</p></div></div>'+
       form+'<div class="final-entry-nav"><a class="btn ghost" href="#reply">정원 후보 다시 확인하기</a>'+
-      '<a class="btn ghost" href="#map">배달 가방</a></div></section>';
+      '<a class="btn ghost" href="#map">배달가방으로 돌아가기</a></div></section>';
   }
   function vReply() {
     var c = CONFIG.CANDIDATES.map(function (x) {
