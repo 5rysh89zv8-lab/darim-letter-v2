@@ -1201,6 +1201,18 @@ tapStyle.textContent = `
   font-size: 14px;
 }
 
+.dl-tap-hint {
+  position: absolute;
+  top: calc(50% + 128px);
+  left: 0;
+  right: 0;
+  text-align: center;
+  font: italic 14px/16px Georgia, var(--serif);
+  letter-spacing: .4px;
+  color: #98434a;
+  pointer-events: none;
+}
+
 .dl-hero.is-opening .dl-paper,
 .dl-hero.is-opening .dl-env-flap {
   animation-duration: 2.5s;
@@ -1262,7 +1274,7 @@ heroHTML = function () {
     '<span class="dl-tap-message">' +
     '당신에게 편지가 도착했습니다.' +
     '<small>편지봉투를 터치해 주세요.</small>' +
-    '</span></button>'
+    '</span><span class="dl-tap-hint" lang="en" aria-hidden="true">Tap!</span></button>'
   );
 
   return html;
