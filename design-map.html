@@ -24,6 +24,15 @@ body{background:#f3e8d6;color:#202020}header{border-top:9px solid #cc1032}button
 .landmark-pin{width:100px;height:45px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;pointer-events:none;background:transparent}
 .landmark-pin span{display:block;color:#1f2a44;background:transparent;font-size:12px;font-weight:800;white-space:nowrap;line-height:16px;text-shadow:0 1px 2px #fff,1px 0 #fff,-1px 0 #fff,0 -1px #fff;margin-bottom:2px}
 .landmark-pin svg{display:block;flex:none}
+/* Mailbox photo framing — original images, per-photo non-destructive crop. */
+.mail-photo{position:relative;display:block;width:100%;min-width:0;aspect-ratio:var(--photo-ratio,3/4);overflow:hidden;border-radius:3px;background:#f3e8d6;box-sizing:border-box}
+.mail-photo>img{position:absolute!important;display:block!important;left:var(--photo-x,0%)!important;top:var(--photo-y,0%)!important;width:var(--photo-w,100%)!important;height:auto!important;min-height:0!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:0!important}
+
+#selected .station-photos{align-content:center;grid-template-columns:minmax(0,1fr)}
+#selected .station-photos.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+#selected .detail-row.wide-photos{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+#selected .station-photos .mail-photo{box-shadow:0 0 0 1px #d7c9b6}
+
 </style><script>if(new URLSearchParams(location.search).get('embed')==='destination')document.documentElement.classList.add('destination-embed');</script></head><body><header>다림의 편지 · 배달 지도</header><main>
 <span class="tag">V3 디자인 지도 테스트 · 운영 기록과 별도</span><h1>나의 배달 지도</h1>
 <div class="row" id="modes"><button data-mode="all" aria-pressed="true">어딘지 잘 모르겠어요</button><button data-mode="photo" aria-pressed="false">초원사진관 근처예요</button><button data-mode="bread" aria-pressed="false">이성당 근처예요</button></div>
@@ -72,13 +81,21 @@ function renderPicker(){const s=state(),g=el('station-grid');g.replaceChildren()
 function updateMarkers(){if(!map||failed||!cluster)return;resizeSpecialMarkers();if(embedded){markers.forEach(m=>m.setMap(null));cluster.setMap(null);return}const z=map.getZoom();const metersPerPixel=156543.03392*Math.cos(CFG.stops[4][0]*Math.PI/180)/Math.pow(2,z);const separated=CFG.stops.every((p,i)=>CFG.stops.slice(i+1).every(q=>Math.hypot((p[0]-q[0])*111195,(p[1]-q[1])*111195*Math.cos(p[0]*Math.PI/180))/metersPerPixel>=30));const s=state();markers.forEach((m,i)=>{m.setMap(separated?map:null);m.setIcon(mailboxIcon(s['s'+(i+1)]?'✓':i+1,s['s'+(i+1)]?'#c8102e':'#6b6b6b',selected===i));m.setZIndex(selected===i?60:30)});cluster.setMap(separated?null:map)}
 function refresh(){renderPicker();updateMarkers();if(selected>=0)renderSelected(selected);else el('selected').hidden=true}
 function closeDetail(){selected=-1;el('selected').hidden=true;renderPicker();updateMarkers();remember()}
+  var mailboxPhotoCrops={"s1":[480,640,54,100,384,512],"s2":[480,640,92,130,360,480],"s3a":[480,640,0,30,438,584],"s3b":[480,640,65,128,336,448],"s4":[480,640,46,103,378,504],"s5":[480,640,70,146,339,452],"s6":[480,640,0,0,480,640],"s7":[480,640,53,113,372,496],"s8":[640,480,50,47,540,360],"s9":[640,480,0,18,640,426],"h1":[480,640,27,110,390,520],"h2":[480,640,45,140,360,480],"h4":[480,640,34,94,384,512],"h5":[480,640,48,105,396,528],"h6":[480,640,0,0,480,640],"h7":[480,640,40,130,366,488],"h7b":[480,640,36,66,426,568],"c2":[480,640,68,158,342,456]};
+  function photoCropStyle(src){
+    var c=mailboxPhotoCrops[String(src).split('/').pop().replace(/\.jpg$/i,'')];
+    if(!c)return '';
+    return '--photo-ratio:'+c[4]+'/'+c[5]+';--photo-w:'+(100*c[0]/c[4])+'%;--photo-x:'+(-100*c[2]/c[4])+'%;--photo-y:'+(-100*c[3]/c[5])+'%';
+  }
+  function isWidePhoto(src){return /(?:^|\/)s[89]\.jpg$/i.test(src);}
+
 function renderSelected(i){
  const s=STATIONS[i],box=el('selected'),done=!!state()['s'+s.id];box.replaceChildren();
  const close=document.createElement('button');close.className='close-detail';close.type='button';close.textContent='×';close.setAttribute('aria-label','정거장 정보 닫기');close.addEventListener('click',closeDetail);
- const row=document.createElement('div');row.className='detail-row';
- const pics=document.createElement('div');pics.className='station-photos'+(s.id===3?' two':'');
+ const row=document.createElement('div');row.className='detail-row'+([3,8,9].includes(s.id)?' wide-photos':'');
+ const pics=document.createElement('div');pics.className='station-photos'+(s.id===3?' two':'')+([8,9].includes(s.id)?' wide':'');
  const paths=s.id===3?['s3a.jpg','s3b.jpg']:['s'+s.id+'.jpg'];
- paths.forEach(src=>{const img=document.createElement('img');img.src=src;img.alt=s.name+' 우체통 사진';pics.append(img)});
+ paths.forEach(src=>{const frame=document.createElement('span');frame.className='mail-photo';frame.setAttribute('style',photoCropStyle(src));const img=document.createElement('img');img.src=src;img.alt=s.name+' 우체통 사진';frame.append(img);pics.append(frame)});
  const detail=document.createElement('div');detail.className='detail-text';
  const st=document.createElement('span');st.className='detail-status';st.textContent='정거장 '+s.id+' · '+(done?'수집 완료':'배달 전');if(done)st.style.color='#666';
  const name=document.createElement('b');name.textContent=s.name;
