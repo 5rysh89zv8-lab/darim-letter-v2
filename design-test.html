@@ -31,7 +31,7 @@ var CONFIG = {
   // 배달 지도(약도) 이미지. 비우면 지도 영역을 숨김.
   MAP_IMG: 'map.jpg',
   CANDIDATE_PHOTOS: { 1: 's7.jpg', 2: 'c2.jpg', 3: 's2.jpg', 4: 'h5.jpg' },
-  HIDDEN_PHOTOS: ['h1.jpg', 'h2.jpg', 'h3.jpg', 'h4.jpg', 'h5.jpg', 'h6.jpg', ['h7.jpg', 'h7b.jpg']],
+  HIDDEN_PHOTOS: ['h1.jpg', 'h2.jpg', 'h3.jpg', 'h4.jpg', 'h5.jpg', 'h6.jpg', 'h7.jpg'],
 
   // 정거장 9곳. answers는 띄어쓰기·대소문자·문장부호를 무시하고 비교함.
   STATIONS: [
@@ -653,9 +653,6 @@ body .dl-bonus-body{background:#fffdf9}
 .mail-photo>img{position:absolute!important;display:block!important;left:var(--photo-x,0%)!important;top:var(--photo-y,0%)!important;width:var(--photo-w,100%)!important;height:auto!important;min-height:0!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:0!important;transform:var(--photo-transform,none)!important;transform-origin:var(--photo-origin-x,50%) var(--photo-origin-y,50%)!important}
 
 .ph.wide{max-width:none}
-/* Two views of the weather mailbox retain the single-photo size on all screens. */
-.ph.weather-views{display:grid;max-width:300px;grid-template-columns:minmax(0,1fr);gap:8px}
-.ph.weather-views>figcaption{grid-column:1/-1}
 .ph .mail-photo{box-shadow:0 0 0 1px var(--line)}
 .bag-preview-photos{height:auto;min-width:0;width:clamp(86px,35%,126px);flex:0 0 clamp(86px,35%,126px);grid-template-rows:auto;align-items:center;background:transparent}
 .bag-preview-photos.wide,.bag-preview-photos.two{width:49%;flex-basis:49%}
@@ -976,7 +973,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
   }
   function vHidden(id) {
     var h = CONFIG.HIDDEN[id - 1], ph = hidPhotos(id - 1);
-    var pics = ph.length ? '<figure class="ph' + (ph.length > 1 ? (id === 7 ? ' weather-views' : ' two') : '') + '">' + ph.map(function (src, i) {
+    var pics = ph.length ? '<figure class="ph' + (ph.length > 1 ? ' two' : '') + '">' + ph.map(function (src, i) {
       return mailboxPhoto(src,h.name+' 우체통 사진'+(ph.length>1?' '+(i+1):''),true); }).join('') +
       (h.credit ? '<figcaption>' + esc(h.credit) + '</figcaption>' : '') + '</figure>' : '';
     var head = pics + '<div class="st-head"><p class="eyebrow" style="margin-top:4px">숨은 우체통</p><h1 tabindex="-1">' + esc(h.name) + '</h1><p class="where">' + esc(h.where) + '</p></div>';
