@@ -648,6 +648,20 @@ body .dl-bonus-body{background:#fffdf9}
 .btn.letter-continue-btn{flex-direction:column;gap:4px;min-height:68px;padding:10px 8px}
 .letter-continue-note{text-align:center;font-size:12px;font-weight:400;line-height:1.4;letter-spacing:-.4px;margin:0;color:#fff}
 .letter-continue-note strong{font-weight:800}
+/* Mailbox photo framing — original images, per-photo non-destructive crop. */
+.mail-photo{position:relative;display:block;width:100%;min-width:0;aspect-ratio:var(--photo-ratio,3/4);overflow:hidden;border-radius:3px;background:#f3e8d6;box-sizing:border-box}
+.mail-photo>img{position:absolute!important;display:block!important;left:var(--photo-x,0%)!important;top:var(--photo-y,0%)!important;width:var(--photo-w,100%)!important;height:auto!important;min-height:0!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:0!important}
+
+.ph.wide{max-width:none}
+.ph .mail-photo{box-shadow:0 0 0 1px var(--line)}
+.bag-preview-photos{height:auto;min-width:0;width:clamp(86px,35%,126px);flex:0 0 clamp(86px,35%,126px);grid-template-rows:auto;align-items:center;background:transparent}
+.bag-preview-photos.wide,.bag-preview-photos.two{width:49%;flex-basis:49%}
+.bag-preview-photos.two{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:3px}
+.bag-preview-photos>.mail-photo{min-width:0}
+.mission-photo-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;margin-bottom:4px}
+.mission-photo-pair.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.candidate-grid .ci{aspect-ratio:auto;background:transparent}
+
 </style>
 </head>
 <body>
@@ -752,11 +766,25 @@ body .dl-bonus-body{background:#fffdf9}
       '</svg>';
   }
 
+  var mailboxPhotoCrops={"s1":[480,640,54,100,384,512],"s2":[480,640,92,130,360,480],"s3a":[480,640,0,30,438,584],"s3b":[480,640,65,128,336,448],"s4":[480,640,46,103,378,504],"s5":[480,640,70,146,339,452],"s6":[480,640,0,0,480,640],"s7":[480,640,53,113,372,496],"s8":[640,480,50,47,540,360],"s9":[640,480,0,18,640,426],"h1":[480,640,27,110,390,520],"h2":[480,640,45,140,360,480],"h4":[480,640,34,94,384,512],"h5":[480,640,48,105,396,528],"h6":[480,640,0,0,480,640],"h7":[480,640,40,130,366,488],"h7b":[480,640,36,66,426,568],"c2":[480,640,68,158,342,456]};
+  function photoCropStyle(src){
+    var c=mailboxPhotoCrops[String(src).split('/').pop().replace(/\.jpg$/i,'')];
+    if(!c)return '';
+    return '--photo-ratio:'+c[4]+'/'+c[5]+';--photo-w:'+(100*c[0]/c[4])+'%;--photo-x:'+(-100*c[2]/c[4])+'%;--photo-y:'+(-100*c[3]/c[5])+'%';
+  }
+  function isWidePhoto(src){return /(?:^|\/)s[89]\.jpg$/i.test(src);}
+  function mailboxPhoto(src,alt,lazy){
+    return '<span class="mail-photo" style="'+photoCropStyle(src)+'"><img src="'+esc(src)+'" alt="'+esc(alt)+'"'+(lazy?' loading="lazy"':'')+'></span>';
+  }
+  function missionPhotos(paths,name){
+    return '<span class="mission-photo-pair'+(paths.length>1?' two':'')+'">'+paths.map(function(src,i){return mailboxPhoto(src,name+' 우체통 사진'+(paths.length>1?' '+(i+1):''),true);}).join('')+'</span>';
+  }
+
   function photosOf(id, name) {
     var p = (CONFIG.PHOTOS || {})['s' + id];
     if (!p || !p.length) return '';
-    return '<figure class="ph' + (p.length > 1 ? ' two' : '') + '">' +
-      p.map(function (src, i) { return '<img src="' + esc(src) + '" alt="' + esc(name) + ' 우체통 사진' + (p.length > 1 ? ' ' + (i + 1) : '') + '" loading="lazy">'; }).join('') +
+    return '<figure class="ph' + (p.length > 1 ? ' two' : '') + (p.some(isWidePhoto)?' wide':'') + '">' +
+      p.map(function (src, i) { return mailboxPhoto(src,name+' 우체통 사진'+(p.length>1?' '+(i+1):''),true); }).join('') +
       '</figure>';
   }
 
@@ -858,8 +886,8 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
     if(!open){panel.hidden=true;panel.innerHTML='';delete panel.dataset.station;return;}
     var done=!!state.opened['s'+id], photos=(CONFIG.PHOTOS||{})['s'+id]||[];
     panel.dataset.station=id;
-    panel.innerHTML='<div class="bag-preview-photos'+(photos.length>1?' two':'')+'">'+photos.map(function(src,i){
-      return '<img src="'+esc(src)+'" alt="'+esc(s.name)+' 우체통 사진'+(photos.length>1?' '+(i+1):'')+'">';
+    panel.innerHTML='<div class="bag-preview-photos'+(photos.length>1?' two':'')+(photos.some(isWidePhoto)?' wide':'')+'">'+photos.map(function(src,i){
+      return mailboxPhoto(src,s.name+' 우체통 사진'+(photos.length>1?' '+(i+1):''),false);
     }).join('')+'</div><div class="bag-preview-text"><span class="bag-preview-status'+(done?' done':'')+'">정거장 '+id+' · '+(done?'수집 완료':'배달 전')+'</span>'+
       '<strong>'+esc(s.name)+'</strong><a class="btn" href="#s'+id+'">'+(done?'편지 다시 읽기':'문제 풀기')+'</a></div>'+
       '<button type="button" class="bag-preview-close" data-bag-close aria-label="정거장 사진 닫기">×</button>';
@@ -879,8 +907,8 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
 
   function vBonus() {
     var hid = CONFIG.HIDDEN.map(function(h,i){return i;}).filter(function(i){return CONFIG.HIDDEN[i];}).sort(function(a,b){return Number(!!state.hidden['h'+(a+1)])-Number(!!state.hidden['h'+(b+1)])||a-b;}).map(function(i){var h=CONFIG.HIDDEN[i];
-      var src = hidPhotos(i)[0], found = !!state.hidden['h' + (i + 1)];
-      return '<li><a class="hl" href="#h' + (i + 1) + '">' + (src ? '<img src="' + esc(src) + '" alt="' + esc(h.name) + ' 우체통 사진" loading="lazy">' : '<span class="noimg">사진 없음</span>') +
+      var paths = hidPhotos(i), found = !!state.hidden['h' + (i + 1)];
+      return '<li><a class="hl" href="#h' + (i + 1) + '">' + (paths.length ? missionPhotos(paths,h.name) : '<span class="noimg">사진 없음</span>') +
         '<em class="hs ' + (found ? 'on' : '') + '">' + (found ? '발견 완료' : '찾으면 눌러요') + '</em>' + esc(h.name) + '<span>' + esc(h.where) + '</span></a></li>';
     }).join('');
     return '<section class="bonus-page"><p class="dl-bonus-label">✦ BONUS MISSION</p><h1 tabindex="-1">특별 임무</h1><h2 class="bonus-page-title">6개의 숨은 이야기</h2>'+
@@ -940,7 +968,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
   function vHidden(id) {
     var h = CONFIG.HIDDEN[id - 1], ph = hidPhotos(id - 1);
     var pics = ph.length ? '<figure class="ph' + (ph.length > 1 ? ' two' : '') + '">' + ph.map(function (src, i) {
-      return '<img src="' + esc(src) + '" alt="' + esc(h.name) + ' 우체통 사진' + (ph.length > 1 ? ' ' + (i + 1) : '') + '" loading="lazy">'; }).join('') +
+      return mailboxPhoto(src,h.name+' 우체통 사진'+(ph.length>1?' '+(i+1):''),true); }).join('') +
       (h.credit ? '<figcaption>' + esc(h.credit) + '</figcaption>' : '') + '</figure>' : '';
     var head = pics + '<div class="st-head"><p class="eyebrow" style="margin-top:4px">숨은 우체통</p><h1 tabindex="-1">' + esc(h.name) + '</h1><p class="where">' + esc(h.where) + '</p></div>';
     if (state.hidden['h' + id]) return head + storyHTML(h);
@@ -984,7 +1012,7 @@ function miniEnvelope(name) { return '<div class="dl-mini" aria-hidden="true"><d
   function vReply() {
     var c = CONFIG.CANDIDATES.map(function (x) {
       var cp = (CONFIG.CANDIDATE_PHOTOS || {})[x.no];
-      return '<a class="card cand" href="#arrive">' + (cp ? '<span class="ci"><img src="' + esc(cp) + '" alt="' + esc(x.name) + ' 우체통 사진" loading="lazy"></span>' : '') + '<h3>' + esc(x.name) + '</h3></a>';
+      return '<a class="card cand" href="#arrive">' + (cp ? '<span class="ci">'+mailboxPhoto(cp,x.name+' 우체통 사진',true)+'</span>' : '') + '<h3>' + esc(x.name) + '</h3></a>';
     }).join('');
     return '<p class="eyebrow">FINAL MISSION · 마지막 미션</p><h1 tabindex="-1">정원은 누구일까요?</h1>'+
       '<p style="margin-top:12px">사진관 주인 정원을 닮은 후보는 넷이에요. 배달 가방의 힌트를 맞춰 보세요.</p><div class="candidate-grid">'+c+'</div>'+'<a class="btn ghost" href="#map">배달 가방</a>';
