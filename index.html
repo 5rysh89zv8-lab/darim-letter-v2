@@ -432,7 +432,7 @@ footer.f{font-size:14px;color:var(--muted);text-align:center;margin-top:36px}
   48.1%,55%{transform:translateY(-115px) scale(.66);opacity:1;z-index:7;clip-path:inset(0)}
   78%,100%{transform:translateY(0) scale(1);opacity:1;z-index:7;clip-path:none}
 }
-@keyframes dl-unfold{from{transform:rotateX(180deg)}to{transform:rotateX(0deg)}}
+@keyframes dl-unfold{from{transform:rotateX(-180deg)}to{transform:rotateX(0deg)}}
 @keyframes dl-show{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
 @keyframes dl-hide{to{opacity:0;visibility:hidden}}
 /* progress, rewards, and cards */
@@ -1195,7 +1195,7 @@ tapStyle.textContent = `
   left: 0;
   right: 0;
   text-align: center;
-  font: italic 14px/16px Georgia, var(--serif);
+  font: 600 14px/16px var(--serif);
   letter-spacing: .4px;
   color: #98434a;
   pointer-events: none;
@@ -1262,7 +1262,7 @@ heroHTML = function () {
     '<span class="dl-tap-message">' +
     '당신에게 편지가 도착했습니다.' +
     '<small>편지봉투를 터치해 주세요.</small>' +
-    '</span><span class="dl-tap-hint" lang="en" aria-hidden="true">Tap!</span></button>'
+    '</span><span class="dl-tap-hint" aria-hidden="true">눌러서 시작!</span></button>'
   );
 
   return html;
